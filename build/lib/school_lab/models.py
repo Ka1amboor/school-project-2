@@ -64,11 +64,22 @@ class AnalysisContext:
     assignment: Assignment
     mode: str = "baseline"
     config_version: str = "1"
+    peers: tuple[Submission, ...] = ()
+    threshold: float = 0.5
+    extra_templates: tuple[str, ...] = ()
 
     def config_payload(self) -> dict[str, object]:
         from dataclasses import asdict
+
+        from .hashing import submission_hash
         return {
             "assignment": asdict(self.assignment),
             "mode": self.mode,
             "config_version": self.config_version,
+            "peers": [
+                {"submission_id": peer.submission_id, "submission_hash": submission_hash(peer)}
+                for peer in self.peers
+            ],
+            "threshold": self.threshold,
+            "extra_templates": self.extra_templates,
         }

@@ -1,4 +1,4 @@
-"""Lazy read -> validate -> features. Only feature records enter the index."""
+
 
 import ast
 import io
@@ -41,7 +41,7 @@ DEFAULT_CONFIG = SimilarityConfig()
 
 @dataclass(frozen=True, slots=True)
 class MethodFeatures:
-    # Keep the first source occurrence of every set element, not every occurrence.
+
     locations: Mapping[Gram, Span]
     error: str | None = None
 
@@ -100,7 +100,7 @@ def token_features(code: str, excluded: frozenset[int]) -> MethodFeatures:
 
 
 class NormalizeNames(ast.NodeTransformer):
-    """One mapping per submission, preorder/field order, without scope resolution."""
+
 
     def __init__(self, excluded: frozenset[int]) -> None:
         self.names: dict[str, str] = {}
@@ -117,7 +117,7 @@ class NormalizeNames(ast.NodeTransformer):
         return cast(ast.AST, super().visit(node))
 
     def generic_visit(self, node: ast.AST) -> ast.AST:
-        # Field order defines deterministic order of first occurrence.
+
         for field, value in ast.iter_fields(node):
             if isinstance(value, str) and (
                 (isinstance(node, ast.Name) and field == "id")

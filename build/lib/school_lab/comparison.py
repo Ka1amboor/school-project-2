@@ -1,4 +1,4 @@
-"""Comparison depends on feature contracts; it does not read or store source code."""
+
 
 from collections.abc import Iterator, Mapping
 from dataclasses import asdict, dataclass
@@ -72,7 +72,7 @@ def compare(left: FeatureRecord, right: FeatureRecord, method: str = "token",
     )
     evidence: list[Evidence] = []
     if score is not None:
-        # Stable, bounded excerpts; each shared feature contributes both source locations.
+
         for key in sorted(a.locations.keys() & b.locations.keys())[:5]:
             for record, features in ((left, a), (right, b)):
                 start, end = features.locations[key]

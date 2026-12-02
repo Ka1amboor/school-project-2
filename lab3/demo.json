@@ -1,0 +1,1075 @@
+{
+  "batch_20_limit_3": {
+    "concurrency_limit": 3,
+    "max_active": 3,
+    "processed": [
+      "c418c2ef-d54a-419e-a51a-eb9db8846284",
+      "72b7b9a3-6eb6-4195-8293-666df36596dc",
+      "dcd3b0c6-7324-471b-938d-8d06aca58da8",
+      "c61fa429-b5ef-4165-98f7-7016affe7b03",
+      "87727cd1-00c8-43b9-bab0-dad128ff0e78",
+      "49bf698c-cc98-4a35-8a3a-0463b3e77b7e",
+      "a938e1a1-0932-4d30-b088-6e041fddb4a4",
+      "4fec59df-9727-4220-a2a8-517d1ef64f32",
+      "1617e64b-cac7-4658-aac1-c83b2d64aafb",
+      "30531019-a976-4b6e-a035-ff254e7f8af5",
+      "2a0b6e16-6e3a-406c-ab25-9a5f5d259cba",
+      "f75fe2cb-c3b4-4643-9ced-8bed4acdd010",
+      "cd22aac5-7f53-467f-b635-ff8e40d68aa8",
+      "9306335f-aa82-4218-9768-2c03f672c308",
+      "3c2cdb02-139d-4ccf-887f-8ad3ca0b3047",
+      "b31dfa84-8598-41a8-8526-0ca66787db5e",
+      "869c6027-b351-4159-a87e-6acc5dd39360",
+      "7847fa5c-dbab-49d3-a8d5-cff5a01ff10b",
+      "99a07787-f338-46cb-a1b7-08fcd8abb24e",
+      "36ec925d-3b0e-4269-ac2e-278e17734feb"
+    ],
+    "recovered": [],
+    "statuses": {
+      "succeeded": 20
+    },
+    "fatal_errors": []
+  },
+  "max_child_processes": 3,
+  "pending_cancel": "97f6a063-5e21-4b40-871f-6f2dee5c779d",
+  "running_cancel": {
+    "job_id": "6a299780-be4f-445c-af2f-a8388730d309",
+    "before": "running",
+    "after": "cancelled",
+    "child_pid": 72081,
+    "active_children_after": 0
+  },
+  "timeout_job": "bf37709b-be12-43ee-9701-085ab35d418b",
+  "adapter_error_job": "a8ca46fc-2ad4-4923-93ca-a95ec1636222",
+  "idempotency": {
+    "same_job_id": "c418c2ef-d54a-419e-a51a-eb9db8846284",
+    "conflict_code": "conflict",
+    "failed_replay_job_id": "a8ca46fc-2ad4-4923-93ca-a95ec1636222",
+    "new_attempt": 2
+  },
+  "rollback": {
+    "job_id": "2f153faa-67db-4008-8c6f-2b86090a58d5",
+    "status": "failed",
+    "error_code": "storage_error",
+    "report_count_before": 20,
+    "report_count_after": 20,
+    "orphan_report": false
+  },
+  "restart": {
+    "recovery": {
+      "concurrency_limit": 3,
+      "max_active": 1,
+      "processed": [
+        "6e84ee32-3b1d-4150-ae55-5159fb4424a8"
+      ],
+      "recovered": [
+        "4acaee23-e31e-4518-9166-ed04913ec457"
+      ],
+      "statuses": {
+        "failed": 1,
+        "succeeded": 1
+      },
+      "fatal_errors": []
+    },
+    "new_cli_processes": {
+      "status": {
+        "job_id": "c418c2ef-d54a-419e-a51a-eb9db8846284",
+        "submission_id": "evaluation-syntax_error",
+        "submission_hash": "5f7139542e4f5a5b57dae498b586218524cc0c5ff3d97b00ae1ad6595e521621",
+        "analyzer_id": "length",
+        "config_hash": "a6837d2b19689f673753f9e4f54b0d25d85daaed2d53dba16757de292f35793f",
+        "idempotency_key": "batch:evaluation-syntax_error",
+        "status": "succeeded",
+        "attempt_no": 1,
+        "timeout_seconds": 10.0,
+        "created_at": "2026-12-01T17:55:10.806184+00:00",
+        "updated_at": "2026-12-01T17:55:10.859077+00:00",
+        "started_at": "2026-12-01T17:55:10.810720+00:00",
+        "finished_at": "2026-12-01T17:55:10.859083+00:00",
+        "error_code": null,
+        "error_message": null,
+        "cancel_requested": false,
+        "configuration": {
+          "assignment": {
+            "allowed_template": "from typing import Iterable\n\ndef check_input(values):\n    \"\"\"Разрешённая инфраструктура задания: не часть авторского решения.\"\"\"\n    if values is None:\n        raise ValueError(\"values must not be None\")\n    return list(values)\n",
+            "assignment_id": "squares",
+            "requirements": [
+              "Функция solve",
+              "Сумма квадратов неотрицательных чисел"
+            ]
+          },
+          "config_version": "1",
+          "extra_templates": [],
+          "mode": "job",
+          "peers": [],
+          "threshold": 0.5
+        }
+      },
+      "report": {
+        "report_id": "9268cc57-84d3-407b-a063-2979835c439c",
+        "submission_id": "evaluation-syntax_error",
+        "submission_hash": "5f7139542e4f5a5b57dae498b586218524cc0c5ff3d97b00ae1ad6595e521621",
+        "analyzer_id": "length",
+        "analyzer_version": "1.0",
+        "config_hash": "a6837d2b19689f673753f9e4f54b0d25d85daaed2d53dba16757de292f35793f",
+        "findings": [
+          {
+            "kind": "rubric_feedback",
+            "score": null,
+            "evidence": [
+              {
+                "submission_id": "evaluation-syntax_error",
+                "field": "text",
+                "start_line": 1,
+                "end_line": 1
+              },
+              {
+                "submission_id": "evaluation-syntax_error",
+                "field": "code",
+                "start_line": 1,
+                "end_line": 1
+              },
+              {
+                "submission_id": "evaluation-syntax_error",
+                "field": "code",
+                "start_line": 2,
+                "end_line": 2
+              }
+            ],
+            "explanation": "Непустые строки: text=1, code=2. Длина не оценивает корректность решения."
+          }
+        ],
+        "created_at": "2026-12-01T17:55:10.852932+00:00",
+        "review_required": false
+      }
+    }
+  },
+  "original_submission_hash": "5f7139542e4f5a5b57dae498b586218524cc0c5ff3d97b00ae1ad6595e521621",
+  "original_unchanged": true,
+  "jobs": [
+    {
+      "job_id": "c418c2ef-d54a-419e-a51a-eb9db8846284",
+      "submission_id": "evaluation-syntax_error",
+      "submission_hash": "5f7139542e4f5a5b57dae498b586218524cc0c5ff3d97b00ae1ad6595e521621",
+      "analyzer_id": "length",
+      "config_hash": "a6837d2b19689f673753f9e4f54b0d25d85daaed2d53dba16757de292f35793f",
+      "idempotency_key": "batch:evaluation-syntax_error",
+      "status": "succeeded",
+      "attempt_no": 1,
+      "timeout_seconds": 10.0,
+      "created_at": "2026-12-01T17:55:10.806184+00:00",
+      "updated_at": "2026-12-01T17:55:10.859077+00:00",
+      "started_at": "2026-12-01T17:55:10.810720+00:00",
+      "finished_at": "2026-12-01T17:55:10.859083+00:00",
+      "error_code": null,
+      "error_message": null,
+      "cancel_requested": false,
+      "configuration": {
+        "assignment": {
+          "allowed_template": "from typing import Iterable\n\ndef check_input(values):\n    \"\"\"Разрешённая инфраструктура задания: не часть авторского решения.\"\"\"\n    if values is None:\n        raise ValueError(\"values must not be None\")\n    return list(values)\n",
+          "assignment_id": "squares",
+          "requirements": [
+            "Функция solve",
+            "Сумма квадратов неотрицательных чисел"
+          ]
+        },
+        "config_version": "1",
+        "extra_templates": [],
+        "mode": "job",
+        "peers": [],
+        "threshold": 0.5
+      }
+    },
+    {
+      "job_id": "72b7b9a3-6eb6-4195-8293-666df36596dc",
+      "submission_id": "family-01-0",
+      "submission_hash": "80aa4c8df2e8cbff4cc75ace18ab10509803eac1d4c866df770d550b2fcb84c6",
+      "analyzer_id": "length",
+      "config_hash": "a6837d2b19689f673753f9e4f54b0d25d85daaed2d53dba16757de292f35793f",
+      "idempotency_key": "batch:family-01-0",
+      "status": "succeeded",
+      "attempt_no": 1,
+      "timeout_seconds": 10.0,
+      "created_at": "2026-12-01T17:55:10.806544+00:00",
+      "updated_at": "2026-12-01T17:55:10.862615+00:00",
+      "started_at": "2026-12-01T17:55:10.810888+00:00",
+      "finished_at": "2026-12-01T17:55:10.862620+00:00",
+      "error_code": null,
+      "error_message": null,
+      "cancel_requested": false,
+      "configuration": {
+        "assignment": {
+          "allowed_template": "from typing import Iterable\n\ndef check_input(values):\n    \"\"\"Разрешённая инфраструктура задания: не часть авторского решения.\"\"\"\n    if values is None:\n        raise ValueError(\"values must not be None\")\n    return list(values)\n",
+          "assignment_id": "squares",
+          "requirements": [
+            "Функция solve",
+            "Сумма квадратов неотрицательных чисел"
+          ]
+        },
+        "config_version": "1",
+        "extra_templates": [],
+        "mode": "job",
+        "peers": [],
+        "threshold": 0.5
+      }
+    },
+    {
+      "job_id": "dcd3b0c6-7324-471b-938d-8d06aca58da8",
+      "submission_id": "family-01-1",
+      "submission_hash": "6e81b4d4661876829647d6c65af6812aeb7e14a2f73ae4e2ff4f8b20fb98dd7c",
+      "analyzer_id": "length",
+      "config_hash": "a6837d2b19689f673753f9e4f54b0d25d85daaed2d53dba16757de292f35793f",
+      "idempotency_key": "batch:family-01-1",
+      "status": "succeeded",
+      "attempt_no": 1,
+      "timeout_seconds": 10.0,
+      "created_at": "2026-12-01T17:55:10.806770+00:00",
+      "updated_at": "2026-12-01T17:55:10.865119+00:00",
+      "started_at": "2026-12-01T17:55:10.811044+00:00",
+      "finished_at": "2026-12-01T17:55:10.865123+00:00",
+      "error_code": null,
+      "error_message": null,
+      "cancel_requested": false,
+      "configuration": {
+        "assignment": {
+          "allowed_template": "from typing import Iterable\n\ndef check_input(values):\n    \"\"\"Разрешённая инфраструктура задания: не часть авторского решения.\"\"\"\n    if values is None:\n        raise ValueError(\"values must not be None\")\n    return list(values)\n",
+          "assignment_id": "squares",
+          "requirements": [
+            "Функция solve",
+            "Сумма квадратов неотрицательных чисел"
+          ]
+        },
+        "config_version": "1",
+        "extra_templates": [],
+        "mode": "job",
+        "peers": [],
+        "threshold": 0.5
+      }
+    },
+    {
+      "job_id": "c61fa429-b5ef-4165-98f7-7016affe7b03",
+      "submission_id": "family-01-v2",
+      "submission_hash": "f34be54bd8b2426ef6d6ad0e0ed50e79f6974a8465cf0e7b2916f2ac3385b6cb",
+      "analyzer_id": "length",
+      "config_hash": "a6837d2b19689f673753f9e4f54b0d25d85daaed2d53dba16757de292f35793f",
+      "idempotency_key": "batch:family-01-v2",
+      "status": "succeeded",
+      "attempt_no": 1,
+      "timeout_seconds": 10.0,
+      "created_at": "2026-12-01T17:55:10.806979+00:00",
+      "updated_at": "2026-12-01T17:55:10.910487+00:00",
+      "started_at": "2026-12-01T17:55:10.859550+00:00",
+      "finished_at": "2026-12-01T17:55:10.910491+00:00",
+      "error_code": null,
+      "error_message": null,
+      "cancel_requested": false,
+      "configuration": {
+        "assignment": {
+          "allowed_template": "from typing import Iterable\n\ndef check_input(values):\n    \"\"\"Разрешённая инфраструктура задания: не часть авторского решения.\"\"\"\n    if values is None:\n        raise ValueError(\"values must not be None\")\n    return list(values)\n",
+          "assignment_id": "squares",
+          "requirements": [
+            "Функция solve",
+            "Сумма квадратов неотрицательных чисел"
+          ]
+        },
+        "config_version": "1",
+        "extra_templates": [],
+        "mode": "job",
+        "peers": [],
+        "threshold": 0.5
+      }
+    },
+    {
+      "job_id": "87727cd1-00c8-43b9-bab0-dad128ff0e78",
+      "submission_id": "family-02-1",
+      "submission_hash": "ccbfdd72bfcf1a017490c0201fbaae2a7d2a7af457c5dfa25c4cee3a5bfaceb1",
+      "analyzer_id": "length",
+      "config_hash": "a6837d2b19689f673753f9e4f54b0d25d85daaed2d53dba16757de292f35793f",
+      "idempotency_key": "batch:family-02-1",
+      "status": "succeeded",
+      "attempt_no": 1,
+      "timeout_seconds": 10.0,
+      "created_at": "2026-12-01T17:55:10.807158+00:00",
+      "updated_at": "2026-12-01T17:55:10.913866+00:00",
+      "started_at": "2026-12-01T17:55:10.863062+00:00",
+      "finished_at": "2026-12-01T17:55:10.913870+00:00",
+      "error_code": null,
+      "error_message": null,
+      "cancel_requested": false,
+      "configuration": {
+        "assignment": {
+          "allowed_template": "from typing import Iterable\n\ndef check_input(values):\n    \"\"\"Разрешённая инфраструктура задания: не часть авторского решения.\"\"\"\n    if values is None:\n        raise ValueError(\"values must not be None\")\n    return list(values)\n",
+          "assignment_id": "squares",
+          "requirements": [
+            "Функция solve",
+            "Сумма квадратов неотрицательных чисел"
+          ]
+        },
+        "config_version": "1",
+        "extra_templates": [],
+        "mode": "job",
+        "peers": [],
+        "threshold": 0.5
+      }
+    },
+    {
+      "job_id": "49bf698c-cc98-4a35-8a3a-0463b3e77b7e",
+      "submission_id": "family-04-0",
+      "submission_hash": "06f266e657f56a6c6458d952c22ff73d5f4d524b8b8e23b2dfa3a7ac26cef62c",
+      "analyzer_id": "length",
+      "config_hash": "7ff05074dd8d0f166b7432f03ae166b3c1e2ebf9ded157df69be9ed0392afde5",
+      "idempotency_key": "batch:family-04-0",
+      "status": "succeeded",
+      "attempt_no": 1,
+      "timeout_seconds": 10.0,
+      "created_at": "2026-12-01T17:55:10.807350+00:00",
+      "updated_at": "2026-12-01T17:55:10.916636+00:00",
+      "started_at": "2026-12-01T17:55:10.865513+00:00",
+      "finished_at": "2026-12-01T17:55:10.916640+00:00",
+      "error_code": null,
+      "error_message": null,
+      "cancel_requested": false,
+      "configuration": {
+        "assignment": {
+          "allowed_template": "from typing import Iterable\n\ndef check_input(values):\n    \"\"\"Разрешённая инфраструктура задания: не часть авторского решения.\"\"\"\n    if values is None:\n        raise ValueError(\"values must not be None\")\n    return list(values)\n",
+          "assignment_id": "words",
+          "requirements": [
+            "Функция solve",
+            "Частоты слов в списке"
+          ]
+        },
+        "config_version": "1",
+        "extra_templates": [],
+        "mode": "job",
+        "peers": [],
+        "threshold": 0.5
+      }
+    },
+    {
+      "job_id": "a938e1a1-0932-4d30-b088-6e041fddb4a4",
+      "submission_id": "family-04-1",
+      "submission_hash": "8a24fb84396947f6bbd1679cb646265972667d4f8dde30d41a1db84c043e2985",
+      "analyzer_id": "length",
+      "config_hash": "7ff05074dd8d0f166b7432f03ae166b3c1e2ebf9ded157df69be9ed0392afde5",
+      "idempotency_key": "batch:family-04-1",
+      "status": "succeeded",
+      "attempt_no": 1,
+      "timeout_seconds": 10.0,
+      "created_at": "2026-12-01T17:55:10.807520+00:00",
+      "updated_at": "2026-12-01T17:55:10.964483+00:00",
+      "started_at": "2026-12-01T17:55:10.910852+00:00",
+      "finished_at": "2026-12-01T17:55:10.964489+00:00",
+      "error_code": null,
+      "error_message": null,
+      "cancel_requested": false,
+      "configuration": {
+        "assignment": {
+          "allowed_template": "from typing import Iterable\n\ndef check_input(values):\n    \"\"\"Разрешённая инфраструктура задания: не часть авторского решения.\"\"\"\n    if values is None:\n        raise ValueError(\"values must not be None\")\n    return list(values)\n",
+          "assignment_id": "words",
+          "requirements": [
+            "Функция solve",
+            "Частоты слов в списке"
+          ]
+        },
+        "config_version": "1",
+        "extra_templates": [],
+        "mode": "job",
+        "peers": [],
+        "threshold": 0.5
+      }
+    },
+    {
+      "job_id": "4fec59df-9727-4220-a2a8-517d1ef64f32",
+      "submission_id": "family-04-2",
+      "submission_hash": "050d9c53f3c2e97383b977ba3e469df387faaa3cc0533c157f752b40af40d95b",
+      "analyzer_id": "length",
+      "config_hash": "7ff05074dd8d0f166b7432f03ae166b3c1e2ebf9ded157df69be9ed0392afde5",
+      "idempotency_key": "batch:family-04-2",
+      "status": "succeeded",
+      "attempt_no": 1,
+      "timeout_seconds": 10.0,
+      "created_at": "2026-12-01T17:55:10.807706+00:00",
+      "updated_at": "2026-12-01T17:55:10.967595+00:00",
+      "started_at": "2026-12-01T17:55:10.914197+00:00",
+      "finished_at": "2026-12-01T17:55:10.967599+00:00",
+      "error_code": null,
+      "error_message": null,
+      "cancel_requested": false,
+      "configuration": {
+        "assignment": {
+          "allowed_template": "from typing import Iterable\n\ndef check_input(values):\n    \"\"\"Разрешённая инфраструктура задания: не часть авторского решения.\"\"\"\n    if values is None:\n        raise ValueError(\"values must not be None\")\n    return list(values)\n",
+          "assignment_id": "words",
+          "requirements": [
+            "Функция solve",
+            "Частоты слов в списке"
+          ]
+        },
+        "config_version": "1",
+        "extra_templates": [],
+        "mode": "job",
+        "peers": [],
+        "threshold": 0.5
+      }
+    },
+    {
+      "job_id": "1617e64b-cac7-4658-aac1-c83b2d64aafb",
+      "submission_id": "family-04-3",
+      "submission_hash": "75645710e02500244faa99f701d94ea1338ad2416c85a6793fd923381b1ab8ad",
+      "analyzer_id": "length",
+      "config_hash": "7ff05074dd8d0f166b7432f03ae166b3c1e2ebf9ded157df69be9ed0392afde5",
+      "idempotency_key": "batch:family-04-3",
+      "status": "succeeded",
+      "attempt_no": 1,
+      "timeout_seconds": 10.0,
+      "created_at": "2026-12-01T17:55:10.807878+00:00",
+      "updated_at": "2026-12-01T17:55:10.970717+00:00",
+      "started_at": "2026-12-01T17:55:10.916999+00:00",
+      "finished_at": "2026-12-01T17:55:10.970722+00:00",
+      "error_code": null,
+      "error_message": null,
+      "cancel_requested": false,
+      "configuration": {
+        "assignment": {
+          "allowed_template": "from typing import Iterable\n\ndef check_input(values):\n    \"\"\"Разрешённая инфраструктура задания: не часть авторского решения.\"\"\"\n    if values is None:\n        raise ValueError(\"values must not be None\")\n    return list(values)\n",
+          "assignment_id": "words",
+          "requirements": [
+            "Функция solve",
+            "Частоты слов в списке"
+          ]
+        },
+        "config_version": "1",
+        "extra_templates": [],
+        "mode": "job",
+        "peers": [],
+        "threshold": 0.5
+      }
+    },
+    {
+      "job_id": "30531019-a976-4b6e-a035-ff254e7f8af5",
+      "submission_id": "family-05-2",
+      "submission_hash": "9d25407a61ba2d690b33fb2433dd6f60097cd01737d05d33b4409b7dcfdbf8ca",
+      "analyzer_id": "length",
+      "config_hash": "7ff05074dd8d0f166b7432f03ae166b3c1e2ebf9ded157df69be9ed0392afde5",
+      "idempotency_key": "batch:family-05-2",
+      "status": "succeeded",
+      "attempt_no": 1,
+      "timeout_seconds": 10.0,
+      "created_at": "2026-12-01T17:55:10.808068+00:00",
+      "updated_at": "2026-12-01T17:55:11.012869+00:00",
+      "started_at": "2026-12-01T17:55:10.964854+00:00",
+      "finished_at": "2026-12-01T17:55:11.012874+00:00",
+      "error_code": null,
+      "error_message": null,
+      "cancel_requested": false,
+      "configuration": {
+        "assignment": {
+          "allowed_template": "from typing import Iterable\n\ndef check_input(values):\n    \"\"\"Разрешённая инфраструктура задания: не часть авторского решения.\"\"\"\n    if values is None:\n        raise ValueError(\"values must not be None\")\n    return list(values)\n",
+          "assignment_id": "words",
+          "requirements": [
+            "Функция solve",
+            "Частоты слов в списке"
+          ]
+        },
+        "config_version": "1",
+        "extra_templates": [],
+        "mode": "job",
+        "peers": [],
+        "threshold": 0.5
+      }
+    },
+    {
+      "job_id": "2a0b6e16-6e3a-406c-ab25-9a5f5d259cba",
+      "submission_id": "family-06-3",
+      "submission_hash": "19c24f0640e08c3e60b211b86c99391b375e7494114aed5cbd4af5f05e31241f",
+      "analyzer_id": "length",
+      "config_hash": "a6837d2b19689f673753f9e4f54b0d25d85daaed2d53dba16757de292f35793f",
+      "idempotency_key": "batch:family-06-3",
+      "status": "succeeded",
+      "attempt_no": 1,
+      "timeout_seconds": 10.0,
+      "created_at": "2026-12-01T17:55:10.808294+00:00",
+      "updated_at": "2026-12-01T17:55:11.016047+00:00",
+      "started_at": "2026-12-01T17:55:10.967963+00:00",
+      "finished_at": "2026-12-01T17:55:11.016050+00:00",
+      "error_code": null,
+      "error_message": null,
+      "cancel_requested": false,
+      "configuration": {
+        "assignment": {
+          "allowed_template": "from typing import Iterable\n\ndef check_input(values):\n    \"\"\"Разрешённая инфраструктура задания: не часть авторского решения.\"\"\"\n    if values is None:\n        raise ValueError(\"values must not be None\")\n    return list(values)\n",
+          "assignment_id": "squares",
+          "requirements": [
+            "Функция solve",
+            "Сумма квадратов неотрицательных чисел"
+          ]
+        },
+        "config_version": "1",
+        "extra_templates": [],
+        "mode": "job",
+        "peers": [],
+        "threshold": 0.5
+      }
+    },
+    {
+      "job_id": "f75fe2cb-c3b4-4643-9ced-8bed4acdd010",
+      "submission_id": "family-07-0",
+      "submission_hash": "c89c66f4212ce4f28d78d23aca78abdd2394344d96bce1648f49ee9da471e1a5",
+      "analyzer_id": "length",
+      "config_hash": "a6837d2b19689f673753f9e4f54b0d25d85daaed2d53dba16757de292f35793f",
+      "idempotency_key": "batch:family-07-0",
+      "status": "succeeded",
+      "attempt_no": 1,
+      "timeout_seconds": 10.0,
+      "created_at": "2026-12-01T17:55:10.808484+00:00",
+      "updated_at": "2026-12-01T17:55:11.019020+00:00",
+      "started_at": "2026-12-01T17:55:10.971062+00:00",
+      "finished_at": "2026-12-01T17:55:11.019024+00:00",
+      "error_code": null,
+      "error_message": null,
+      "cancel_requested": false,
+      "configuration": {
+        "assignment": {
+          "allowed_template": "from typing import Iterable\n\ndef check_input(values):\n    \"\"\"Разрешённая инфраструктура задания: не часть авторского решения.\"\"\"\n    if values is None:\n        raise ValueError(\"values must not be None\")\n    return list(values)\n",
+          "assignment_id": "squares",
+          "requirements": [
+            "Функция solve",
+            "Сумма квадратов неотрицательных чисел"
+          ]
+        },
+        "config_version": "1",
+        "extra_templates": [],
+        "mode": "job",
+        "peers": [],
+        "threshold": 0.5
+      }
+    },
+    {
+      "job_id": "cd22aac5-7f53-467f-b635-ff8e40d68aa8",
+      "submission_id": "family-07-1",
+      "submission_hash": "35be48f1030419af41f7d1f4ac2ecfc648f2e798e262449734009d83753a754b",
+      "analyzer_id": "length",
+      "config_hash": "a6837d2b19689f673753f9e4f54b0d25d85daaed2d53dba16757de292f35793f",
+      "idempotency_key": "batch:family-07-1",
+      "status": "succeeded",
+      "attempt_no": 1,
+      "timeout_seconds": 10.0,
+      "created_at": "2026-12-01T17:55:10.808684+00:00",
+      "updated_at": "2026-12-01T17:55:11.060712+00:00",
+      "started_at": "2026-12-01T17:55:11.013356+00:00",
+      "finished_at": "2026-12-01T17:55:11.060716+00:00",
+      "error_code": null,
+      "error_message": null,
+      "cancel_requested": false,
+      "configuration": {
+        "assignment": {
+          "allowed_template": "from typing import Iterable\n\ndef check_input(values):\n    \"\"\"Разрешённая инфраструктура задания: не часть авторского решения.\"\"\"\n    if values is None:\n        raise ValueError(\"values must not be None\")\n    return list(values)\n",
+          "assignment_id": "squares",
+          "requirements": [
+            "Функция solve",
+            "Сумма квадратов неотрицательных чисел"
+          ]
+        },
+        "config_version": "1",
+        "extra_templates": [],
+        "mode": "job",
+        "peers": [],
+        "threshold": 0.5
+      }
+    },
+    {
+      "job_id": "9306335f-aa82-4218-9768-2c03f672c308",
+      "submission_id": "family-07-2",
+      "submission_hash": "226790655cfe49c48b741fd1549ab8771166c9a554198b487be6673a629a1604",
+      "analyzer_id": "length",
+      "config_hash": "a6837d2b19689f673753f9e4f54b0d25d85daaed2d53dba16757de292f35793f",
+      "idempotency_key": "batch:family-07-2",
+      "status": "succeeded",
+      "attempt_no": 1,
+      "timeout_seconds": 10.0,
+      "created_at": "2026-12-01T17:55:10.808942+00:00",
+      "updated_at": "2026-12-01T17:55:11.064592+00:00",
+      "started_at": "2026-12-01T17:55:11.016423+00:00",
+      "finished_at": "2026-12-01T17:55:11.064597+00:00",
+      "error_code": null,
+      "error_message": null,
+      "cancel_requested": false,
+      "configuration": {
+        "assignment": {
+          "allowed_template": "from typing import Iterable\n\ndef check_input(values):\n    \"\"\"Разрешённая инфраструктура задания: не часть авторского решения.\"\"\"\n    if values is None:\n        raise ValueError(\"values must not be None\")\n    return list(values)\n",
+          "assignment_id": "squares",
+          "requirements": [
+            "Функция solve",
+            "Сумма квадратов неотрицательных чисел"
+          ]
+        },
+        "config_version": "1",
+        "extra_templates": [],
+        "mode": "job",
+        "peers": [],
+        "threshold": 0.5
+      }
+    },
+    {
+      "job_id": "3c2cdb02-139d-4ccf-887f-8ad3ca0b3047",
+      "submission_id": "family-08-3",
+      "submission_hash": "e3477c12e66094e8a64b7696d14d6b2bf85522379429090aae89f1fee7132233",
+      "analyzer_id": "length",
+      "config_hash": "7ff05074dd8d0f166b7432f03ae166b3c1e2ebf9ded157df69be9ed0392afde5",
+      "idempotency_key": "batch:family-08-3",
+      "status": "succeeded",
+      "attempt_no": 1,
+      "timeout_seconds": 10.0,
+      "created_at": "2026-12-01T17:55:10.809184+00:00",
+      "updated_at": "2026-12-01T17:55:11.067590+00:00",
+      "started_at": "2026-12-01T17:55:11.019396+00:00",
+      "finished_at": "2026-12-01T17:55:11.067594+00:00",
+      "error_code": null,
+      "error_message": null,
+      "cancel_requested": false,
+      "configuration": {
+        "assignment": {
+          "allowed_template": "from typing import Iterable\n\ndef check_input(values):\n    \"\"\"Разрешённая инфраструктура задания: не часть авторского решения.\"\"\"\n    if values is None:\n        raise ValueError(\"values must not be None\")\n    return list(values)\n",
+          "assignment_id": "words",
+          "requirements": [
+            "Функция solve",
+            "Частоты слов в списке"
+          ]
+        },
+        "config_version": "1",
+        "extra_templates": [],
+        "mode": "job",
+        "peers": [],
+        "threshold": 0.5
+      }
+    },
+    {
+      "job_id": "b31dfa84-8598-41a8-8526-0ca66787db5e",
+      "submission_id": "family-09-0",
+      "submission_hash": "3b232ebec3af1c1dc49083525750d81c2f7e27068bcd464d0f9f61a8d2df7ee0",
+      "analyzer_id": "length",
+      "config_hash": "7ff05074dd8d0f166b7432f03ae166b3c1e2ebf9ded157df69be9ed0392afde5",
+      "idempotency_key": "batch:family-09-0",
+      "status": "succeeded",
+      "attempt_no": 1,
+      "timeout_seconds": 10.0,
+      "created_at": "2026-12-01T17:55:10.809403+00:00",
+      "updated_at": "2026-12-01T17:55:11.109778+00:00",
+      "started_at": "2026-12-01T17:55:11.061220+00:00",
+      "finished_at": "2026-12-01T17:55:11.109787+00:00",
+      "error_code": null,
+      "error_message": null,
+      "cancel_requested": false,
+      "configuration": {
+        "assignment": {
+          "allowed_template": "from typing import Iterable\n\ndef check_input(values):\n    \"\"\"Разрешённая инфраструктура задания: не часть авторского решения.\"\"\"\n    if values is None:\n        raise ValueError(\"values must not be None\")\n    return list(values)\n",
+          "assignment_id": "words",
+          "requirements": [
+            "Функция solve",
+            "Частоты слов в списке"
+          ]
+        },
+        "config_version": "1",
+        "extra_templates": [],
+        "mode": "job",
+        "peers": [],
+        "threshold": 0.5
+      }
+    },
+    {
+      "job_id": "869c6027-b351-4159-a87e-6acc5dd39360",
+      "submission_id": "family-10-2",
+      "submission_hash": "7292323f4b87cae29f9e634f9934fa957967f3c66e9a10dec3fe0d5034fe4c0d",
+      "analyzer_id": "length",
+      "config_hash": "7ff05074dd8d0f166b7432f03ae166b3c1e2ebf9ded157df69be9ed0392afde5",
+      "idempotency_key": "batch:family-10-2",
+      "status": "succeeded",
+      "attempt_no": 1,
+      "timeout_seconds": 10.0,
+      "created_at": "2026-12-01T17:55:10.809600+00:00",
+      "updated_at": "2026-12-01T17:55:11.112988+00:00",
+      "started_at": "2026-12-01T17:55:11.065045+00:00",
+      "finished_at": "2026-12-01T17:55:11.112992+00:00",
+      "error_code": null,
+      "error_message": null,
+      "cancel_requested": false,
+      "configuration": {
+        "assignment": {
+          "allowed_template": "from typing import Iterable\n\ndef check_input(values):\n    \"\"\"Разрешённая инфраструктура задания: не часть авторского решения.\"\"\"\n    if values is None:\n        raise ValueError(\"values must not be None\")\n    return list(values)\n",
+          "assignment_id": "words",
+          "requirements": [
+            "Функция solve",
+            "Частоты слов в списке"
+          ]
+        },
+        "config_version": "1",
+        "extra_templates": [],
+        "mode": "job",
+        "peers": [],
+        "threshold": 0.5
+      }
+    },
+    {
+      "job_id": "7847fa5c-dbab-49d3-a8d5-cff5a01ff10b",
+      "submission_id": "family-10-3",
+      "submission_hash": "2bfac2313ff8f23f8187c31f3f66ac24868cba790378eb787c0e0df7134ccce5",
+      "analyzer_id": "length",
+      "config_hash": "7ff05074dd8d0f166b7432f03ae166b3c1e2ebf9ded157df69be9ed0392afde5",
+      "idempotency_key": "batch:family-10-3",
+      "status": "succeeded",
+      "attempt_no": 1,
+      "timeout_seconds": 10.0,
+      "created_at": "2026-12-01T17:55:10.810030+00:00",
+      "updated_at": "2026-12-01T17:55:11.115859+00:00",
+      "started_at": "2026-12-01T17:55:11.067945+00:00",
+      "finished_at": "2026-12-01T17:55:11.115864+00:00",
+      "error_code": null,
+      "error_message": null,
+      "cancel_requested": false,
+      "configuration": {
+        "assignment": {
+          "allowed_template": "from typing import Iterable\n\ndef check_input(values):\n    \"\"\"Разрешённая инфраструктура задания: не часть авторского решения.\"\"\"\n    if values is None:\n        raise ValueError(\"values must not be None\")\n    return list(values)\n",
+          "assignment_id": "words",
+          "requirements": [
+            "Функция solve",
+            "Частоты слов в списке"
+          ]
+        },
+        "config_version": "1",
+        "extra_templates": [],
+        "mode": "job",
+        "peers": [],
+        "threshold": 0.5
+      }
+    },
+    {
+      "job_id": "99a07787-f338-46cb-a1b7-08fcd8abb24e",
+      "submission_id": "tune-empty_code",
+      "submission_hash": "16d633de8661b4be7e93dc6da8969d56d4b9d75a36c28e55a36fc5e60451561a",
+      "analyzer_id": "length",
+      "config_hash": "a6837d2b19689f673753f9e4f54b0d25d85daaed2d53dba16757de292f35793f",
+      "idempotency_key": "batch:tune-empty_code",
+      "status": "succeeded",
+      "attempt_no": 1,
+      "timeout_seconds": 10.0,
+      "created_at": "2026-12-01T17:55:10.810224+00:00",
+      "updated_at": "2026-12-01T17:55:11.157369+00:00",
+      "started_at": "2026-12-01T17:55:11.110253+00:00",
+      "finished_at": "2026-12-01T17:55:11.157375+00:00",
+      "error_code": null,
+      "error_message": null,
+      "cancel_requested": false,
+      "configuration": {
+        "assignment": {
+          "allowed_template": "from typing import Iterable\n\ndef check_input(values):\n    \"\"\"Разрешённая инфраструктура задания: не часть авторского решения.\"\"\"\n    if values is None:\n        raise ValueError(\"values must not be None\")\n    return list(values)\n",
+          "assignment_id": "squares",
+          "requirements": [
+            "Функция solve",
+            "Сумма квадратов неотрицательных чисел"
+          ]
+        },
+        "config_version": "1",
+        "extra_templates": [],
+        "mode": "job",
+        "peers": [],
+        "threshold": 0.5
+      }
+    },
+    {
+      "job_id": "36ec925d-3b0e-4269-ac2e-278e17734feb",
+      "submission_id": "tune-syntax_error",
+      "submission_hash": "7fa3b67c9e3400e2c31129845461757bf781d951eeb820fed5e97dcf5476b226",
+      "analyzer_id": "length",
+      "config_hash": "a6837d2b19689f673753f9e4f54b0d25d85daaed2d53dba16757de292f35793f",
+      "idempotency_key": "batch:tune-syntax_error",
+      "status": "succeeded",
+      "attempt_no": 1,
+      "timeout_seconds": 10.0,
+      "created_at": "2026-12-01T17:55:10.810418+00:00",
+      "updated_at": "2026-12-01T17:55:11.158558+00:00",
+      "started_at": "2026-12-01T17:55:11.113302+00:00",
+      "finished_at": "2026-12-01T17:55:11.158561+00:00",
+      "error_code": null,
+      "error_message": null,
+      "cancel_requested": false,
+      "configuration": {
+        "assignment": {
+          "allowed_template": "from typing import Iterable\n\ndef check_input(values):\n    \"\"\"Разрешённая инфраструктура задания: не часть авторского решения.\"\"\"\n    if values is None:\n        raise ValueError(\"values must not be None\")\n    return list(values)\n",
+          "assignment_id": "squares",
+          "requirements": [
+            "Функция solve",
+            "Сумма квадратов неотрицательных чисел"
+          ]
+        },
+        "config_version": "1",
+        "extra_templates": [],
+        "mode": "job",
+        "peers": [],
+        "threshold": 0.5
+      }
+    },
+    {
+      "job_id": "97f6a063-5e21-4b40-871f-6f2dee5c779d",
+      "submission_id": "evaluation-syntax_error",
+      "submission_hash": "5f7139542e4f5a5b57dae498b586218524cc0c5ff3d97b00ae1ad6595e521621",
+      "analyzer_id": "test-delay",
+      "config_hash": "a6837d2b19689f673753f9e4f54b0d25d85daaed2d53dba16757de292f35793f",
+      "idempotency_key": "cancel-before",
+      "status": "cancelled",
+      "attempt_no": 1,
+      "timeout_seconds": 10.0,
+      "created_at": "2026-12-01T17:55:11.159225+00:00",
+      "updated_at": "2026-12-01T17:55:11.159481+00:00",
+      "started_at": null,
+      "finished_at": "2026-12-01T17:55:11.159483+00:00",
+      "error_code": "cancelled",
+      "error_message": "Отменено до старта",
+      "cancel_requested": true,
+      "configuration": {
+        "assignment": {
+          "allowed_template": "from typing import Iterable\n\ndef check_input(values):\n    \"\"\"Разрешённая инфраструктура задания: не часть авторского решения.\"\"\"\n    if values is None:\n        raise ValueError(\"values must not be None\")\n    return list(values)\n",
+          "assignment_id": "squares",
+          "requirements": [
+            "Функция solve",
+            "Сумма квадратов неотрицательных чисел"
+          ]
+        },
+        "config_version": "1",
+        "extra_templates": [],
+        "mode": "job",
+        "peers": [],
+        "threshold": 0.5
+      }
+    },
+    {
+      "job_id": "6a299780-be4f-445c-af2f-a8388730d309",
+      "submission_id": "evaluation-syntax_error",
+      "submission_hash": "5f7139542e4f5a5b57dae498b586218524cc0c5ff3d97b00ae1ad6595e521621",
+      "analyzer_id": "test-hang",
+      "config_hash": "a6837d2b19689f673753f9e4f54b0d25d85daaed2d53dba16757de292f35793f",
+      "idempotency_key": "cancel-running",
+      "status": "cancelled",
+      "attempt_no": 1,
+      "timeout_seconds": 10.0,
+      "created_at": "2026-12-01T17:55:11.159710+00:00",
+      "updated_at": "2026-12-01T17:55:11.203848+00:00",
+      "started_at": "2026-12-01T17:55:11.160092+00:00",
+      "finished_at": "2026-12-01T17:55:11.203845+00:00",
+      "error_code": "cancelled",
+      "error_message": "Выполнение отменено",
+      "cancel_requested": true,
+      "configuration": {
+        "assignment": {
+          "allowed_template": "from typing import Iterable\n\ndef check_input(values):\n    \"\"\"Разрешённая инфраструктура задания: не часть авторского решения.\"\"\"\n    if values is None:\n        raise ValueError(\"values must not be None\")\n    return list(values)\n",
+          "assignment_id": "squares",
+          "requirements": [
+            "Функция solve",
+            "Сумма квадратов неотрицательных чисел"
+          ]
+        },
+        "config_version": "1",
+        "extra_templates": [],
+        "mode": "job",
+        "peers": [],
+        "threshold": 0.5
+      }
+    },
+    {
+      "job_id": "bf37709b-be12-43ee-9701-085ab35d418b",
+      "submission_id": "evaluation-syntax_error",
+      "submission_hash": "5f7139542e4f5a5b57dae498b586218524cc0c5ff3d97b00ae1ad6595e521621",
+      "analyzer_id": "test-hang",
+      "config_hash": "a6837d2b19689f673753f9e4f54b0d25d85daaed2d53dba16757de292f35793f",
+      "idempotency_key": "timeout",
+      "status": "timed_out",
+      "attempt_no": 2,
+      "timeout_seconds": 0.15,
+      "created_at": "2026-12-01T17:55:11.204289+00:00",
+      "updated_at": "2026-12-01T17:55:11.357729+00:00",
+      "started_at": "2026-12-01T17:55:11.204596+00:00",
+      "finished_at": "2026-12-01T17:55:11.357720+00:00",
+      "error_code": "timeout",
+      "error_message": "Превышен тайм-аут анализа",
+      "cancel_requested": false,
+      "configuration": {
+        "assignment": {
+          "allowed_template": "from typing import Iterable\n\ndef check_input(values):\n    \"\"\"Разрешённая инфраструктура задания: не часть авторского решения.\"\"\"\n    if values is None:\n        raise ValueError(\"values must not be None\")\n    return list(values)\n",
+          "assignment_id": "squares",
+          "requirements": [
+            "Функция solve",
+            "Сумма квадратов неотрицательных чисел"
+          ]
+        },
+        "config_version": "1",
+        "extra_templates": [],
+        "mode": "job",
+        "peers": [],
+        "threshold": 0.5
+      }
+    },
+    {
+      "job_id": "a8ca46fc-2ad4-4923-93ca-a95ec1636222",
+      "submission_id": "evaluation-syntax_error",
+      "submission_hash": "5f7139542e4f5a5b57dae498b586218524cc0c5ff3d97b00ae1ad6595e521621",
+      "analyzer_id": "test-error",
+      "config_hash": "a6837d2b19689f673753f9e4f54b0d25d85daaed2d53dba16757de292f35793f",
+      "idempotency_key": "error",
+      "status": "failed",
+      "attempt_no": 1,
+      "timeout_seconds": 10.0,
+      "created_at": "2026-12-01T17:55:11.358406+00:00",
+      "updated_at": "2026-12-01T17:55:11.403880+00:00",
+      "started_at": "2026-12-01T17:55:11.358810+00:00",
+      "finished_at": "2026-12-01T17:55:11.403874+00:00",
+      "error_code": "adapter_error",
+      "error_message": "RuntimeError: Управляемая ошибка тестового адаптера",
+      "cancel_requested": false,
+      "configuration": {
+        "assignment": {
+          "allowed_template": "from typing import Iterable\n\ndef check_input(values):\n    \"\"\"Разрешённая инфраструктура задания: не часть авторского решения.\"\"\"\n    if values is None:\n        raise ValueError(\"values must not be None\")\n    return list(values)\n",
+          "assignment_id": "squares",
+          "requirements": [
+            "Функция solve",
+            "Сумма квадратов неотрицательных чисел"
+          ]
+        },
+        "config_version": "1",
+        "extra_templates": [],
+        "mode": "job",
+        "peers": [],
+        "threshold": 0.5
+      }
+    },
+    {
+      "job_id": "8b26cb55-bbe3-4d4d-9cd1-14e3ddff1080",
+      "submission_id": "evaluation-syntax_error",
+      "submission_hash": "5f7139542e4f5a5b57dae498b586218524cc0c5ff3d97b00ae1ad6595e521621",
+      "analyzer_id": "test-error",
+      "config_hash": "a6837d2b19689f673753f9e4f54b0d25d85daaed2d53dba16757de292f35793f",
+      "idempotency_key": "error-new-key",
+      "status": "failed",
+      "attempt_no": 2,
+      "timeout_seconds": 10.0,
+      "created_at": "2026-12-01T17:55:11.404520+00:00",
+      "updated_at": "2026-12-01T17:55:11.449158+00:00",
+      "started_at": "2026-12-01T17:55:11.404861+00:00",
+      "finished_at": "2026-12-01T17:55:11.449144+00:00",
+      "error_code": "adapter_error",
+      "error_message": "RuntimeError: Управляемая ошибка тестового адаптера",
+      "cancel_requested": false,
+      "configuration": {
+        "assignment": {
+          "allowed_template": "from typing import Iterable\n\ndef check_input(values):\n    \"\"\"Разрешённая инфраструктура задания: не часть авторского решения.\"\"\"\n    if values is None:\n        raise ValueError(\"values must not be None\")\n    return list(values)\n",
+          "assignment_id": "squares",
+          "requirements": [
+            "Функция solve",
+            "Сумма квадратов неотрицательных чисел"
+          ]
+        },
+        "config_version": "1",
+        "extra_templates": [],
+        "mode": "job",
+        "peers": [],
+        "threshold": 0.5
+      }
+    },
+    {
+      "job_id": "2f153faa-67db-4008-8c6f-2b86090a58d5",
+      "submission_id": "evaluation-syntax_error",
+      "submission_hash": "5f7139542e4f5a5b57dae498b586218524cc0c5ff3d97b00ae1ad6595e521621",
+      "analyzer_id": "length",
+      "config_hash": "a6837d2b19689f673753f9e4f54b0d25d85daaed2d53dba16757de292f35793f",
+      "idempotency_key": "rollback",
+      "status": "failed",
+      "attempt_no": 2,
+      "timeout_seconds": 10.0,
+      "created_at": "2026-12-01T17:55:11.449935+00:00",
+      "updated_at": "2026-12-01T17:55:11.494613+00:00",
+      "started_at": "2026-12-01T17:55:11.450401+00:00",
+      "finished_at": "2026-12-01T17:55:11.494611+00:00",
+      "error_code": "storage_error",
+      "error_message": "demonstration save failure",
+      "cancel_requested": false,
+      "configuration": {
+        "assignment": {
+          "allowed_template": "from typing import Iterable\n\ndef check_input(values):\n    \"\"\"Разрешённая инфраструктура задания: не часть авторского решения.\"\"\"\n    if values is None:\n        raise ValueError(\"values must not be None\")\n    return list(values)\n",
+          "assignment_id": "squares",
+          "requirements": [
+            "Функция solve",
+            "Сумма квадратов неотрицательных чисел"
+          ]
+        },
+        "config_version": "1",
+        "extra_templates": [],
+        "mode": "job",
+        "peers": [],
+        "threshold": 0.5
+      }
+    },
+    {
+      "job_id": "4acaee23-e31e-4518-9166-ed04913ec457",
+      "submission_id": "evaluation-syntax_error",
+      "submission_hash": "5f7139542e4f5a5b57dae498b586218524cc0c5ff3d97b00ae1ad6595e521621",
+      "analyzer_id": "length",
+      "config_hash": "a6837d2b19689f673753f9e4f54b0d25d85daaed2d53dba16757de292f35793f",
+      "idempotency_key": "interrupted",
+      "status": "failed",
+      "attempt_no": 3,
+      "timeout_seconds": 10.0,
+      "created_at": "2026-12-01T17:55:11.495262+00:00",
+      "updated_at": "2026-12-01T17:55:11.498442+00:00",
+      "started_at": "2026-12-01T17:55:11.495548+00:00",
+      "finished_at": "2026-12-01T17:55:11.498439+00:00",
+      "error_code": "interrupted",
+      "error_message": "Предыдущий исполнитель прерван; нужен новый ключ",
+      "cancel_requested": false,
+      "configuration": {
+        "assignment": {
+          "allowed_template": "from typing import Iterable\n\ndef check_input(values):\n    \"\"\"Разрешённая инфраструктура задания: не часть авторского решения.\"\"\"\n    if values is None:\n        raise ValueError(\"values must not be None\")\n    return list(values)\n",
+          "assignment_id": "squares",
+          "requirements": [
+            "Функция solve",
+            "Сумма квадратов неотрицательных чисел"
+          ]
+        },
+        "config_version": "1",
+        "extra_templates": [],
+        "mode": "job",
+        "peers": [],
+        "threshold": 0.5
+      }
+    },
+    {
+      "job_id": "6e84ee32-3b1d-4150-ae55-5159fb4424a8",
+      "submission_id": "evaluation-syntax_error",
+      "submission_hash": "5f7139542e4f5a5b57dae498b586218524cc0c5ff3d97b00ae1ad6595e521621",
+      "analyzer_id": "length",
+      "config_hash": "a6837d2b19689f673753f9e4f54b0d25d85daaed2d53dba16757de292f35793f",
+      "idempotency_key": "pending-after-restart",
+      "status": "succeeded",
+      "attempt_no": 4,
+      "timeout_seconds": 10.0,
+      "created_at": "2026-12-01T17:55:11.495760+00:00",
+      "updated_at": "2026-12-01T17:55:11.542999+00:00",
+      "started_at": "2026-12-01T17:55:11.498745+00:00",
+      "finished_at": "2026-12-01T17:55:11.543006+00:00",
+      "error_code": null,
+      "error_message": null,
+      "cancel_requested": false,
+      "configuration": {
+        "assignment": {
+          "allowed_template": "from typing import Iterable\n\ndef check_input(values):\n    \"\"\"Разрешённая инфраструктура задания: не часть авторского решения.\"\"\"\n    if values is None:\n        raise ValueError(\"values must not be None\")\n    return list(values)\n",
+          "assignment_id": "squares",
+          "requirements": [
+            "Функция solve",
+            "Сумма квадратов неотрицательных чисел"
+          ]
+        },
+        "config_version": "1",
+        "extra_templates": [],
+        "mode": "job",
+        "peers": [],
+        "threshold": 0.5
+      }
+    }
+  ]
+}

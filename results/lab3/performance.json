@@ -1,0 +1,271 @@
+{
+  "environment": {
+    "python": "3.12.12 (main, Oct  9 2025, 11:07:00) [Clang 17.0.0 (clang-1700.6.3.2)]",
+    "platform": "macOS-15.3-arm64-arm-64bit",
+    "cpu_count": 10,
+    "sqlite": "3.51.2"
+  },
+  "seed": 20261201,
+  "tasks": 20,
+  "concurrency_limit": 3,
+  "repeats": 3,
+  "delay_seconds": 0.04,
+  "cpu_rounds": 250,
+  "task_order": [
+    10,
+    11,
+    9,
+    8,
+    17,
+    12,
+    15,
+    16,
+    0,
+    5,
+    14,
+    3,
+    13,
+    1,
+    2,
+    6,
+    18,
+    19,
+    7,
+    4
+  ],
+  "policy": "collect-errors; один управляемый RuntimeError после нагрузки; без повторов",
+  "timing_boundary": "perf_counter включает создание и закрытие executor; warm-up отдельно не вычитается",
+  "workloads": {
+    "delayed_io": "20 управляемых задержек источника по 0.04 с, без сети",
+    "cpu_token_ast": "20 задач по 250 циклов parse + token/AST features + Jaccard для пары"
+  },
+  "source_hashes": {
+    "features.py": "ed685d58df5f3bcbdf41e6511afd0e69fd1ce46ab6e9fb8b8d1126ddc64d9c62",
+    "comparison.py": "a9d2fd27f9245f919fbc15a3d0e8558fad0ccc56a567ce82821feeb2ab127ef7",
+    "job_runner.py": "73f6577a925e2e4a96af1361956c8838789b6576c3d33f25d3c6a0363b0f7ff1"
+  },
+  "samples": [
+    {
+      "workload": "delayed_io",
+      "mode": "sequential",
+      "tasks": 20,
+      "concurrency": 1,
+      "wall_seconds": 0.8891540840268135,
+      "throughput_tasks_per_second": 22.493289250186784,
+      "successful_tasks_per_second": 21.368624787677444,
+      "errors": 1,
+      "outcomes_hash": "88bf901d498176a6ec72a390461f8fd4fa18d6be402ec07cf82b0274f1a2fd78",
+      "repeat": 1
+    },
+    {
+      "workload": "delayed_io",
+      "mode": "threads",
+      "tasks": 20,
+      "concurrency": 3,
+      "wall_seconds": 0.30828508303966373,
+      "throughput_tasks_per_second": 64.8750169901241,
+      "successful_tasks_per_second": 61.63126614061788,
+      "errors": 1,
+      "outcomes_hash": "88bf901d498176a6ec72a390461f8fd4fa18d6be402ec07cf82b0274f1a2fd78",
+      "repeat": 1
+    },
+    {
+      "workload": "cpu_token_ast",
+      "mode": "sequential",
+      "tasks": 20,
+      "concurrency": 1,
+      "wall_seconds": 2.331105082994327,
+      "throughput_tasks_per_second": 8.579621805083882,
+      "successful_tasks_per_second": 8.150640714829688,
+      "errors": 1,
+      "outcomes_hash": "43325cf5f8584f1d0e7b68f4f08e45510c0f1688d2dd78c2e91ad02e69a1b908",
+      "repeat": 1
+    },
+    {
+      "workload": "cpu_token_ast",
+      "mode": "threads",
+      "tasks": 20,
+      "concurrency": 3,
+      "wall_seconds": 2.2895372920902446,
+      "throughput_tasks_per_second": 8.73538949074767,
+      "successful_tasks_per_second": 8.298620016210286,
+      "errors": 1,
+      "outcomes_hash": "43325cf5f8584f1d0e7b68f4f08e45510c0f1688d2dd78c2e91ad02e69a1b908",
+      "repeat": 1
+    },
+    {
+      "workload": "cpu_token_ast",
+      "mode": "processes",
+      "tasks": 20,
+      "concurrency": 3,
+      "wall_seconds": 0.9715839589480311,
+      "throughput_tasks_per_second": 20.58494257321284,
+      "successful_tasks_per_second": 19.555695444552196,
+      "errors": 1,
+      "outcomes_hash": "43325cf5f8584f1d0e7b68f4f08e45510c0f1688d2dd78c2e91ad02e69a1b908",
+      "repeat": 1
+    },
+    {
+      "workload": "cpu_token_ast",
+      "mode": "processes",
+      "tasks": 20,
+      "concurrency": 3,
+      "wall_seconds": 0.9239233339903876,
+      "throughput_tasks_per_second": 21.646817722008173,
+      "successful_tasks_per_second": 20.564476835907765,
+      "errors": 1,
+      "outcomes_hash": "43325cf5f8584f1d0e7b68f4f08e45510c0f1688d2dd78c2e91ad02e69a1b908",
+      "repeat": 2
+    },
+    {
+      "workload": "cpu_token_ast",
+      "mode": "threads",
+      "tasks": 20,
+      "concurrency": 3,
+      "wall_seconds": 2.324063290958293,
+      "throughput_tasks_per_second": 8.605617617131804,
+      "successful_tasks_per_second": 8.175336736275213,
+      "errors": 1,
+      "outcomes_hash": "43325cf5f8584f1d0e7b68f4f08e45510c0f1688d2dd78c2e91ad02e69a1b908",
+      "repeat": 2
+    },
+    {
+      "workload": "cpu_token_ast",
+      "mode": "sequential",
+      "tasks": 20,
+      "concurrency": 1,
+      "wall_seconds": 2.251159082981758,
+      "throughput_tasks_per_second": 8.884312153323759,
+      "successful_tasks_per_second": 8.440096545657571,
+      "errors": 1,
+      "outcomes_hash": "43325cf5f8584f1d0e7b68f4f08e45510c0f1688d2dd78c2e91ad02e69a1b908",
+      "repeat": 2
+    },
+    {
+      "workload": "delayed_io",
+      "mode": "threads",
+      "tasks": 20,
+      "concurrency": 3,
+      "wall_seconds": 0.3089071250287816,
+      "throughput_tasks_per_second": 64.74437906906988,
+      "successful_tasks_per_second": 61.50716011561639,
+      "errors": 1,
+      "outcomes_hash": "88bf901d498176a6ec72a390461f8fd4fa18d6be402ec07cf82b0274f1a2fd78",
+      "repeat": 2
+    },
+    {
+      "workload": "delayed_io",
+      "mode": "sequential",
+      "tasks": 20,
+      "concurrency": 1,
+      "wall_seconds": 0.8703939999686554,
+      "throughput_tasks_per_second": 22.978099574124176,
+      "successful_tasks_per_second": 21.829194595417967,
+      "errors": 1,
+      "outcomes_hash": "88bf901d498176a6ec72a390461f8fd4fa18d6be402ec07cf82b0274f1a2fd78",
+      "repeat": 2
+    },
+    {
+      "workload": "delayed_io",
+      "mode": "sequential",
+      "tasks": 20,
+      "concurrency": 1,
+      "wall_seconds": 0.8772630000021309,
+      "throughput_tasks_per_second": 22.798180249197127,
+      "successful_tasks_per_second": 21.65827123673727,
+      "errors": 1,
+      "outcomes_hash": "88bf901d498176a6ec72a390461f8fd4fa18d6be402ec07cf82b0274f1a2fd78",
+      "repeat": 3
+    },
+    {
+      "workload": "delayed_io",
+      "mode": "threads",
+      "tasks": 20,
+      "concurrency": 3,
+      "wall_seconds": 0.3128611670108512,
+      "throughput_tasks_per_second": 63.92611838370572,
+      "successful_tasks_per_second": 60.729812464520435,
+      "errors": 1,
+      "outcomes_hash": "88bf901d498176a6ec72a390461f8fd4fa18d6be402ec07cf82b0274f1a2fd78",
+      "repeat": 3
+    },
+    {
+      "workload": "cpu_token_ast",
+      "mode": "sequential",
+      "tasks": 20,
+      "concurrency": 1,
+      "wall_seconds": 2.271053457981907,
+      "throughput_tasks_per_second": 8.806485787336907,
+      "successful_tasks_per_second": 8.366161497970063,
+      "errors": 1,
+      "outcomes_hash": "43325cf5f8584f1d0e7b68f4f08e45510c0f1688d2dd78c2e91ad02e69a1b908",
+      "repeat": 3
+    },
+    {
+      "workload": "cpu_token_ast",
+      "mode": "threads",
+      "tasks": 20,
+      "concurrency": 3,
+      "wall_seconds": 2.288408000022173,
+      "throughput_tasks_per_second": 8.739700263155092,
+      "successful_tasks_per_second": 8.302715249997336,
+      "errors": 1,
+      "outcomes_hash": "43325cf5f8584f1d0e7b68f4f08e45510c0f1688d2dd78c2e91ad02e69a1b908",
+      "repeat": 3
+    },
+    {
+      "workload": "cpu_token_ast",
+      "mode": "processes",
+      "tasks": 20,
+      "concurrency": 3,
+      "wall_seconds": 0.9237344999564812,
+      "throughput_tasks_per_second": 21.6512428635525,
+      "successful_tasks_per_second": 20.568680720374875,
+      "errors": 1,
+      "outcomes_hash": "43325cf5f8584f1d0e7b68f4f08e45510c0f1688d2dd78c2e91ad02e69a1b908",
+      "repeat": 3
+    }
+  ],
+  "medians": [
+    {
+      "workload": "delayed_io",
+      "mode": "sequential",
+      "errors": 1,
+      "wall_seconds": 0.8772630000021309,
+      "throughput_tasks_per_second": 22.798180249197127,
+      "successful_tasks_per_second": 21.65827123673727
+    },
+    {
+      "workload": "delayed_io",
+      "mode": "threads",
+      "errors": 1,
+      "wall_seconds": 0.3089071250287816,
+      "throughput_tasks_per_second": 64.74437906906988,
+      "successful_tasks_per_second": 61.50716011561639
+    },
+    {
+      "workload": "cpu_token_ast",
+      "mode": "sequential",
+      "errors": 1,
+      "wall_seconds": 2.271053457981907,
+      "throughput_tasks_per_second": 8.806485787336907,
+      "successful_tasks_per_second": 8.366161497970063
+    },
+    {
+      "workload": "cpu_token_ast",
+      "mode": "threads",
+      "errors": 1,
+      "wall_seconds": 2.2895372920902446,
+      "throughput_tasks_per_second": 8.73538949074767,
+      "successful_tasks_per_second": 8.298620016210286
+    },
+    {
+      "workload": "cpu_token_ast",
+      "mode": "processes",
+      "errors": 1,
+      "wall_seconds": 0.9239233339903876,
+      "throughput_tasks_per_second": 21.646817722008173,
+      "successful_tasks_per_second": 20.564476835907765
+    }
+  ]
+}

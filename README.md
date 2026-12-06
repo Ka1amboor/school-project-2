@@ -1,47 +1,50 @@
-# Лабораторная работа 3 — Конкурентная обработка и состояние системы
+# Лабораторная работа 4 — Надёжность и релиз
 
-**Траектория: Python Core. Уровень: основной. Python 3.12+.**
+**Python Core, основной уровень. Python 3.12+. Релиз 1.0.0.**
 
-Продолжение ЛР1–2. Добавлены исполнитель с ограничением очереди и числа параллельных заданий, тайм-ауты, отмена и хранение истории в SQLite. Повторный запрос с тем же ключом возвращает прежнее задание. Используется стандартная библиотека Python.
+Продолжение ЛР1–3: ограниченные повторы временных ошибок, восстановление по SQLite-журналу, диагностика, plugin API и отдельные решения преподавателя.
 
 ## Запуск
-
-Из корня проекта:
 
 ```bash
 python3.12 -m venv .venv
 source .venv/bin/activate
-python -m pip install -e . -r requirements-dev.txt
-python scripts/reproduce.py
+python -m pip install --no-index --no-deps wheels/school_lab-1.0.0-py3-none-any.whl
+python scripts/demo_lab4.py
 ```
 
-Быстрая проверка без измерений: `python scripts/reproduce.py --skip-benchmark`.
-Результаты сохраняются в `results/lab3/`, подробности — в `REPORT.md`.
+Демонстрация проверяет два сбоя процесса, восстановление, историю решений и backup/restore. Результаты — в `results/lab4/`.
 
 ## Основные команды
 
 ```bash
-# Сохранение сдач
-python -m school_lab submit data/lab2/submissions.jsonl --db data/lab3/school.sqlite
+python -m school_lab submit data/submissions.jsonl --db data/lab4/school.sqlite
+python -m school_lab analyze --db data/lab4/school.sqlite \
+  --assignments data/assignments.json --plugins data/lab4/plugins.json \
+  --analyzer word-count --retry-config data/lab4/retry.json --key-prefix first-run
 
-# Анализ 20 сдач с лимитом 3
-python -m school_lab analyze --db data/lab3/school.sqlite \
-  --assignments data/lab2/assignments.json --analyzer token --limit 20 \
-  --concurrency-limit 3 --queue-limit 20 --timeout 10 --key-prefix lab3
+python -m school_lab status --db data/lab4/school.sqlite
+python -m school_lab report JOB_ID --db data/lab4/school.sqlite
+python -m school_lab decide JOB_ID --db data/lab4/school.sqlite \
+  --teacher-id teacher-01 --outcome no_issue --rationale "Проверено" --feedback "Работа принята"
+python -m school_lab student-report JOB_ID --db data/lab4/school.sqlite --student-id student-001
 
-# История, отчёт и отмена задания
-python -m school_lab status --db data/lab3/school.sqlite
-python -m school_lab report JOB_ID --db data/lab3/school.sqlite
-python -m school_lab cancel JOB_ID --db data/lab3/school.sqlite
-
-# Демонстрация и измерения
-python scripts/demo_lab3.py
-python scripts/benchmark_lab3.py
-
-# Проверки
-python -m pytest -q
-python -m ruff check .
-python -m mypy src
+python -m school_lab diagnostics --db data/lab4/school.sqlite
+python -m school_lab logs --db data/lab4/school.sqlite --output results/lab4/jobs.jsonl
+python -m school_lab backup --db data/lab4/school.sqlite --output backup.sqlite
+python -m school_lab restore --backup backup.sqlite --db restored.sqlite
 ```
 
-Вместо `JOB_ID` укажите идентификатор из вывода команды анализа или истории.
+`JOB_ID` заменяется идентификатором из вывода. Повторный запуск с тем же ключом возвращает прежний job. Для новой попытки завершённого задания укажите новый `--key-prefix`.
+
+## Проверки
+
+```bash
+python -m pip install -e . -r requirements-dev.txt
+python scripts/reproduce.py --skip-benchmark
+python scripts/benchmark_lab4.py
+```
+
+Полное воспроизведение: `python scripts/reproduce.py`. Предыдущие лабораторные доступны через `--lab2` и `--lab3`.
+
+Plugin API: `docs/lab4/PLUGIN_API.md`. Схема и переходы: `docs/lab4/SCHEMA.md`. Ограничения: `docs/lab4/LIMITATIONS.md`. Проверка другим человеком: `docs/lab4/PEER_CHECK.md`. Подробный отчёт: `REPORT.md`.

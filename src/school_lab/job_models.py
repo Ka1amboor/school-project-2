@@ -7,7 +7,14 @@ from typing import Literal
 from .assignments import parse_assignment
 from .errors import AnalysisFailure
 from .hashing import submission_hash
-from .models import AnalysisContext, AnalysisReport, Evidence, Finding, Submission
+from .models import (
+    AnalysisContext,
+    AnalysisReport,
+    Evidence,
+    Finding,
+    PluginSpec,
+    Submission,
+)
 from .parsing import require_bool, require_object, require_string
 
 JobStatus = Literal["pending", "running", "succeeded", "failed", "cancelled", "timed_out"]
@@ -43,6 +50,15 @@ class AnalysisJob:
     error_code: str | None = None
     error_message: str | None = None
     cancel_requested: bool = False
+    correlation_id: str = ""
+    analyzer_version: str = ""
+    max_attempts: int = 1
+    retry_count: int = 0
+    backoff_base: float = 0.1
+    backoff_cap: float = 2.0
+    jitter: float = 0.2
+    random_seed: int = 20261206
+    acknowledged_at: str | None = None
 
     def to_dict(self) -> dict[str, object]:
         result = asdict(self)
@@ -62,6 +78,8 @@ def context_from_payload(raw: object, lookup: Callable[[str], Submission | None]
     if isinstance(threshold, bool) or not isinstance(threshold, (int, float)) or not 0 <= threshold <= 1:
         raise AnalysisFailure("Порог должен быть числом от 0 до 1")
     peers = []
+    raw_plugin = data.get("plugin")
+    plugin = PluginSpec(**raw_plugin) if isinstance(raw_plugin, dict) else None
     for raw_peer in peers_raw:
         reference = require_object(raw_peer, "peer")
         peer = lookup(require_string(reference["submission_id"], "peer.submission_id"))
@@ -72,6 +90,7 @@ def context_from_payload(raw: object, lookup: Callable[[str], Submission | None]
         assignment, require_string(data["mode"], "mode"),
         require_string(data["config_version"], "config_version"), tuple(peers), float(threshold),
         tuple(require_string(template, "extra_templates[]") for template in templates),
+        plugin,
     )
 
 

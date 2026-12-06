@@ -60,6 +60,14 @@ class AnalysisReport:
 
 
 @dataclass(frozen=True, slots=True)
+class PluginSpec:
+    analyzer_id: str
+    factory: str
+    version: str
+    api_version: int = 1
+
+
+@dataclass(frozen=True, slots=True)
 class AnalysisContext:
     assignment: Assignment
     mode: str = "baseline"
@@ -67,12 +75,14 @@ class AnalysisContext:
     peers: tuple[Submission, ...] = ()
     threshold: float = 0.5
     extra_templates: tuple[str, ...] = ()
+    plugin: PluginSpec | None = None
+    execution_attempt: int = 1
 
     def config_payload(self) -> dict[str, object]:
         from dataclasses import asdict
 
         from .hashing import submission_hash
-        return {
+        result: dict[str, object] = {
             "assignment": asdict(self.assignment),
             "mode": self.mode,
             "config_version": self.config_version,
@@ -83,3 +93,6 @@ class AnalysisContext:
             "threshold": self.threshold,
             "extra_templates": self.extra_templates,
         }
+        if self.plugin is not None:
+            result["plugin"] = asdict(self.plugin)
+        return result

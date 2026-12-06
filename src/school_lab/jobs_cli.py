@@ -11,7 +11,10 @@ from .configuration import load_similarity_config
 from .errors import AnalysisFailure, SubmissionError
 from .job_models import AnalysisJob, JobError
 from .job_repository import SQLiteJobRepository
-from .job_runner import JobRunner, JobService, batch_contexts
+from .job_runner import JobService, batch_contexts
+from .plugins import load_plugins
+from .release_cli import export_logs, runner_for
+from .reliability import load_retry_policy
 from .sources import JSONLSource
 
 
@@ -56,7 +59,7 @@ def handle_jobs(args: argparse.Namespace) -> int:
         elif args.command == "cancel":
             summary, code = repository.request_cancel(args.job_id).to_dict(), 0
         elif args.command == "run":
-            execution = asyncio.run(JobRunner(repository, args.concurrency_limit).run())
+            execution = asyncio.run(runner_for(repository, args).run())
             summary = {"executor": asdict(execution), "jobs": [concise(repository.require_job(job_id))
                        for job_id in (*execution.recovered, *execution.processed)]}
             code = int(bool(execution.fatal_errors or any(
@@ -86,6 +89,8 @@ def handle_jobs(args: argparse.Namespace) -> int:
             prefix = args.key_prefix or f"batch-{uuid4()}"
             assignments = load_assignments(args.assignments)
             config = load_similarity_config(args.config)
+            plugins = load_plugins(args.plugins)
+            policy = load_retry_policy(args.retry_config, args.max_attempts)
             admitted, errors = [], []
             for sid in ids:
                 try:
@@ -98,6 +103,7 @@ def handle_jobs(args: argparse.Namespace) -> int:
                         timeout_seconds=args.timeout, queue_limit=args.queue_limit,
                         config_version=config.version, threshold=args.threshold,
                         extra_templates=config.extra_templates,
+                        plugin=plugins.get(args.analyzer), retry_policy=policy,
                     ))
                 except (JobError, SubmissionError, AnalysisFailure) as exc:
                     errors.append({"submission_id": sid, "code": getattr(exc, "code", "invalid_request"),
@@ -105,7 +111,7 @@ def handle_jobs(args: argparse.Namespace) -> int:
             summary = {"key_prefix": prefix, "admission_errors": errors}
             fatal_errors = []
             if not args.enqueue_only:
-                execution = asyncio.run(JobRunner(repository, args.concurrency_limit).run())
+                execution = asyncio.run(runner_for(repository, args).run())
                 summary["executor"] = asdict(execution)
                 fatal_errors = execution.fatal_errors
             summary["jobs"] = [concise(repository.require_job(job.job_id)) for job in admitted]
@@ -116,5 +122,6 @@ def handle_jobs(args: argparse.Namespace) -> int:
                 args.output.mkdir(parents=True, exist_ok=True)
                 (args.output / "jobs.json").write_text(json.dumps(summary, ensure_ascii=False, indent=2) + "\n",
                                                        encoding="utf-8")
+        export_logs(repository, getattr(args, "log", None))
         print(json.dumps(summary, ensure_ascii=False))
         return code

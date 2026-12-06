@@ -11,9 +11,9 @@ from .configuration import load_similarity_config
 from .errors import AnalysisFailure, SubmissionError
 from .evaluation import build_index, evaluate, validate_corpus
 from .features import METHODS, feature_pipeline
-from .job_analyzers import SUPPORTED_ANALYZERS, TEST_ANALYZERS
 from .job_models import JobError
 from .jobs_cli import handle_jobs
+from .release_cli import handle_release
 from .repositories import InMemorySubmissionRepository
 from .services import SubmissionService, import_source
 from .sources import JSONLSource
@@ -24,6 +24,22 @@ def parser_for_cli() -> argparse.ArgumentParser:
     subcommands = parser.add_subparsers(dest="command", required=True)
     import_command = subcommands.add_parser("import", help="Импорт файла сдач")
     import_command.add_argument("path", type=Path)
+    for name in ("decide", "decisions", "student-report", "diagnostics", "logs", "backup", "restore"):
+        command = subcommands.add_parser(name, help=f"ЛР4: {name}")
+        command.add_argument("--db", type=Path, required=True)
+        if name in {"decide", "decisions", "student-report"}:
+            command.add_argument("job_id")
+        if name == "decide":
+            command.add_argument("--teacher-id", required=True)
+            command.add_argument("--outcome", required=True, choices=("no_issue", "needs_clarification", "policy_violation"))
+            command.add_argument("--rationale", default="")
+            command.add_argument("--feedback", default="")
+        if name == "student-report":
+            command.add_argument("--student-id", required=True)
+        if name in {"diagnostics", "logs", "backup"}:
+            command.add_argument("--output", type=Path, required=name == "backup")
+        if name == "restore":
+            command.add_argument("--backup", type=Path, required=True)
     for name in ("submit", "status", "report", "cancel", "run"):
         command = subcommands.add_parser(name, help=f"ЛР3: {name}, постоянное SQLite-хранилище")
         command.add_argument("--db", type=Path, required=True)
@@ -33,6 +49,8 @@ def parser_for_cli() -> argparse.ArgumentParser:
             command.add_argument("job_id", nargs="?" if name == "status" else None)
         else:
             command.add_argument("--concurrency-limit", type=int, default=3)
+            command.add_argument("--simulate-crash", choices=("after_compute", "after_save"))
+            command.add_argument("--log", type=Path)
     for name, help_text in (("analyze", "ЛР2: сравнение пар или top-k"),
                             ("evaluate", "ЛР2: настройка порога и независимая оценка")):
         command = subcommands.add_parser(name, help=help_text)
@@ -47,7 +65,12 @@ def parser_for_cli() -> argparse.ArgumentParser:
             command.add_argument("--submission-id")
             command.add_argument("--top-k", type=int, default=5)
             command.add_argument("--db", type=Path, help="ЛР3: работать с принятыми сдачами SQLite")
-            command.add_argument("--analyzer", choices=(*SUPPORTED_ANALYZERS, *TEST_ANALYZERS), default="length")
+            command.add_argument("--analyzer", default="length")
+            command.add_argument("--plugins", type=Path)
+            command.add_argument("--retry-config", type=Path)
+            command.add_argument("--max-attempts", type=int)
+            command.add_argument("--simulate-crash", choices=("after_compute", "after_save"))
+            command.add_argument("--log", type=Path)
             command.add_argument("--submission-ids", nargs="+")
             command.add_argument("--idempotency-key")
             command.add_argument("--key-prefix")
@@ -98,6 +121,8 @@ def run_analyze(args: argparse.Namespace) -> int:
 def main(argv: list[str] | None = None) -> int:
     args = parser_for_cli().parse_args(argv)
     try:
+        if args.command in {"decide", "decisions", "student-report", "diagnostics", "logs", "backup", "restore"}:
+            return handle_release(args)
         if args.command in {"submit", "status", "report", "cancel", "run"} or (
             args.command == "analyze" and args.db is not None
         ):

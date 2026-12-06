@@ -11,6 +11,7 @@ from .analyzers import (
 from .comparison import compare
 from .errors import AnalysisFailure
 from .features import SimilarityConfig, extract_features
+from .job_models import JobError
 from .models import AnalysisContext, AnalysisReport, Finding, Submission
 
 SUPPORTED_ANALYZERS = ("length", "template", "declaration", "token", "ast")
@@ -26,6 +27,8 @@ class SimilarityJobAnalyzer:
     def analyze(self, submission: Submission, context: AnalysisContext) -> AnalysisReport:
         config = SimilarityConfig(context.config_version, context.extra_templates)
         primary = extract_features(submission, context.assignment, config)
+        if primary.method(self.analyzer_id).error:
+            raise JobError("invalid_code", "Не удалось разобрать код выбранным методом")
         findings = []
         review_required = False
         for peer in context.peers:

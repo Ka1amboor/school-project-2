@@ -86,7 +86,7 @@ def token_features(code: str, excluded: frozenset[int]) -> MethodFeatures:
             if token.type == tokenize.ERRORTOKEN:
                 continue
             if any(line in excluded for line in range(token.start[0], token.end[0] + 1)):
-                window.clear()  # No artificial 3-grams across an excluded template.
+                window.clear()
                 continue
             window.append(token)
             if len(window) > 3:
@@ -160,7 +160,7 @@ def ast_features(code: str, excluded: frozenset[int]) -> MethodFeatures:
         locations: dict[Gram, Span] = {}
         for node in ast.walk(normalized):
             if isinstance(node, ast.stmt) and hasattr(node, "lineno"):
-                # Subtree structure retains constants, operators and nesting.
+
                 key = (ast.dump(node, annotate_fields=True, include_attributes=False),)
                 locations.setdefault(key, (node.lineno, node.end_lineno or node.lineno))
         return MethodFeatures(locations)

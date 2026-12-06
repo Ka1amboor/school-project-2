@@ -1,6 +1,7 @@
 
 import argparse
 import json
+import sqlite3
 import sys
 from pathlib import Path
 
@@ -10,6 +11,9 @@ from .configuration import load_similarity_config
 from .errors import AnalysisFailure, SubmissionError
 from .evaluation import build_index, evaluate, validate_corpus
 from .features import METHODS, feature_pipeline
+from .job_analyzers import SUPPORTED_ANALYZERS, TEST_ANALYZERS
+from .job_models import JobError
+from .jobs_cli import handle_jobs
 from .repositories import InMemorySubmissionRepository
 from .services import SubmissionService, import_source
 from .sources import JSONLSource
@@ -20,19 +24,38 @@ def parser_for_cli() -> argparse.ArgumentParser:
     subcommands = parser.add_subparsers(dest="command", required=True)
     import_command = subcommands.add_parser("import", help="Импорт файла сдач")
     import_command.add_argument("path", type=Path)
+    for name in ("submit", "status", "report", "cancel", "run"):
+        command = subcommands.add_parser(name, help=f"ЛР3: {name}, постоянное SQLite-хранилище")
+        command.add_argument("--db", type=Path, required=True)
+        if name == "submit":
+            command.add_argument("path", type=Path)
+        elif name in {"status", "report", "cancel"}:
+            command.add_argument("job_id", nargs="?" if name == "status" else None)
+        else:
+            command.add_argument("--concurrency-limit", type=int, default=3)
     for name, help_text in (("analyze", "ЛР2: сравнение пар или top-k"),
                             ("evaluate", "ЛР2: настройка порога и независимая оценка")):
         command = subcommands.add_parser(name, help=help_text)
-        command.add_argument("path", type=Path, help="JSONL сдач")
+        command.add_argument("path", type=Path, nargs="?" if name == "analyze" else None, help="JSONL сдач для ЛР2")
         command.add_argument("--assignments", type=Path, required=True)
         command.add_argument("--config", type=Path)
-        command.add_argument("--output", type=Path, required=True)
+        command.add_argument("--output", type=Path, required=name == "evaluate")
         if name == "analyze":
             command.add_argument("--method", choices=(*METHODS, "both"), default="both")
             command.add_argument("--threshold", type=float, default=0.5,
                                  help="Для оценки качества используйте пороги из evaluate")
             command.add_argument("--submission-id")
             command.add_argument("--top-k", type=int, default=5)
+            command.add_argument("--db", type=Path, help="ЛР3: работать с принятыми сдачами SQLite")
+            command.add_argument("--analyzer", choices=(*SUPPORTED_ANALYZERS, *TEST_ANALYZERS), default="length")
+            command.add_argument("--submission-ids", nargs="+")
+            command.add_argument("--idempotency-key")
+            command.add_argument("--key-prefix")
+            command.add_argument("--concurrency-limit", type=int, default=3)
+            command.add_argument("--queue-limit", type=int, default=100)
+            command.add_argument("--timeout", type=float, default=10.0)
+            command.add_argument("--limit", type=int)
+            command.add_argument("--enqueue-only", action="store_true")
         else:
             command.add_argument("--provenance", type=Path, required=True)
             command.add_argument("--pairs", type=Path, required=True)
@@ -75,11 +98,17 @@ def run_analyze(args: argparse.Namespace) -> int:
 def main(argv: list[str] | None = None) -> int:
     args = parser_for_cli().parse_args(argv)
     try:
+        if args.command in {"submit", "status", "report", "cancel", "run"} or (
+            args.command == "analyze" and args.db is not None
+        ):
+            return handle_jobs(args)
         if args.command == "import":
             summary = import_source(JSONLSource(args.path), SubmissionService(InMemorySubmissionRepository()))
             print(json.dumps(summary.to_dict(), ensure_ascii=False))
             return 1 if summary.errors else 0
         if args.command == "analyze":
+            if args.path is None or args.output is None:
+                raise JobError("invalid_request", "Для ЛР2 нужны путь и --output; для ЛР3 используйте --db")
             return run_analyze(args)
         assignments = load_assignments(args.assignments)
         index = build_index(args.path, assignments, load_similarity_config(args.config))
@@ -92,13 +121,20 @@ def main(argv: list[str] | None = None) -> int:
                                       for key, value in methods.items()},
                           "output": str(args.output)}, ensure_ascii=False))
         return 0
-    except (SubmissionError, AnalysisFailure, ValueError) as exc:
+    except JobError as exc:
+        print(json.dumps({"code": exc.code, "message": str(exc)}, ensure_ascii=False), file=sys.stderr)
+        return 1
+    except (SubmissionError, AnalysisFailure, ValueError, sqlite3.Error) as exc:
         print(json.dumps({"code": "invalid_input", "message": str(exc)}, ensure_ascii=False), file=sys.stderr)
         return 1
     except (OSError, UnicodeError) as exc:
         print(json.dumps({"code": "source_unavailable", "message": str(exc)}, ensure_ascii=False),
               file=sys.stderr)
         return 2
+    except KeyboardInterrupt:
+        print(json.dumps({"code": "interrupted", "message": "Исполнитель остановлен; история сохранена"},
+                         ensure_ascii=False), file=sys.stderr)
+        return 130
 
 if __name__ == "__main__":
     sys.exit(main())

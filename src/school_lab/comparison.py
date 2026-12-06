@@ -18,7 +18,7 @@ def jaccard_reference(left: Mapping[Gram, Span], right: Mapping[Gram, Span]) -> 
 
 
 def jaccard(left: Mapping[Gram, Span], right: Mapping[Gram, Span]) -> float | None:
-    # Intersect key views in C; avoid copying both inputs and allocating the union.
+
     intersection = len(left.keys() & right.keys())
     union_size = len(left) + len(right) - intersection
     return intersection / union_size if union_size else None

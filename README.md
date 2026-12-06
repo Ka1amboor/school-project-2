@@ -1,15 +1,12 @@
-# Лабораторная работа 2 — Анализ сходства и оценка качества
+# Лабораторная работа 3 — Конкурентная обработка и состояние системы
 
 **Траектория: Python Core. Уровень: основной. Python 3.12+.**
 
-Продолжение ЛР1: сохранены приём, валидация и неизменяемые версии сдач.
-Добавлены ленивый конвейер JSONL → validate → features, token 3-граммы + Jaccard,
-сравнение нормализованных AST, проверяемые основания и оценка на раздельных семействах.
-Runtime использует только стандартную библиотеку Python. 
+Продолжение ЛР1–2. Добавлены исполнитель с ограничением очереди и числа параллельных заданий, тайм-ауты, отмена и хранение истории в SQLite. Повторный запрос с тем же ключом возвращает прежнее задание. Используется стандартная библиотека Python.
 
 ## Запуск
 
-Из корня распакованного проекта:
+Из корня проекта:
 
 ```bash
 python3.12 -m venv .venv
@@ -18,52 +15,33 @@ python -m pip install -e . -r requirements-dev.txt
 python scripts/reproduce.py
 ```
 
-Полное воспроизведение последовательно запускает генератор фиксированного
-корпуса, тесты, lint, mypy, оценку качества, выгрузку пар, демонстрацию нового шаблона
-и измерения до/после оптимизации: 100/1000/5000 записей, по три повтора.
-Генератор перезаписывает только поставляемый синтетический корпус `data/lab2/`.
-
-Быстрая проверка: `python scripts/reproduce.py --skip-benchmark`.
-
-В готовой поставке также есть wheel. Для запуска без загрузки зависимостей:
-
-```bash
-python -m pip install --no-index wheels/school_lab-0.2.0-py3-none-any.whl
-python -m school_lab --help
-```
-
-Для тестов нужны dev-зависимости; основной анализ работает без них.
+Быстрая проверка без измерений: `python scripts/reproduce.py --skip-benchmark`.
+Результаты сохраняются в `results/lab3/`, подробности — в `REPORT.md`.
 
 ## Основные команды
 
 ```bash
-# ЛР1: прежний импорт
-school-lab import data/submissions.jsonl
+# Сохранение сдач
+python -m school_lab submit data/lab2/submissions.jsonl --db data/lab3/school.sqlite
 
-# все допустимые пары, два метода, JSONL-отчёты с evidence
-school-lab analyze data/lab2/submissions.jsonl \
-  --assignments data/lab2/assignments.json --config data/lab2/config.json \
-  --output results/lab2/analysis
+# Анализ 20 сдач с лимитом 3
+python -m school_lab analyze --db data/lab3/school.sqlite \
+  --assignments data/lab2/assignments.json --analyzer token --limit 20 \
+  --concurrency-limit 3 --queue-limit 20 --timeout 10 --key-prefix lab3
 
-# только top-5: исключены сама работа, другое задание и версии того же студента
-school-lab analyze data/lab2/submissions.jsonl \
-  --assignments data/lab2/assignments.json --method ast \
-  --submission-id family-08-0 --top-k 5 --threshold 1.0 \
-  --output results/lab2/top5
+# История, отчёт и отмена задания
+python -m school_lab status --db data/lab3/school.sqlite
+python -m school_lab report JOB_ID --db data/lab3/school.sqlite
+python -m school_lab cancel JOB_ID --db data/lab3/school.sqlite
 
-# порог выбирается только по tune; evaluation не участвует в подборе
-school-lab evaluate data/lab2/submissions.jsonl \
-  --assignments data/lab2/assignments.json --config data/lab2/config.json \
-  --provenance data/lab2/provenance.jsonl --pairs data/lab2/pairs.jsonl \
-  --output results/lab2
+# Демонстрация и измерения
+python scripts/demo_lab3.py
+python scripts/benchmark_lab3.py
 
-python scripts/benchmark_lab2.py
-python scripts/demo_template.py
+# Проверки
 python -m pytest -q
 python -m ruff check .
 python -m mypy src
 ```
 
-
-
-
+Вместо `JOB_ID` укажите идентификатор из вывода команды анализа или истории.

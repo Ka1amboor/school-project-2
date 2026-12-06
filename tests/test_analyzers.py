@@ -53,7 +53,7 @@ def test_length_analyzer(stored, context):
     assert len(report.findings) == 1
     finding = report.findings[0]
     assert finding.kind == "rubric_feedback"
-    assert finding.score is None  # длина не оценивает качество
+    assert finding.score is None
     assert all(ev.field in {"text", "code"} for ev in finding.evidence)
     assert finding.explanation.strip()
 
@@ -83,7 +83,7 @@ def test_template_analyzer_rejects_wrong_assignment(stored):
 
 
 def test_declaration_analyzer_not_used(service, raw_submission, context):
-    # raw_submission использует used=False
+
     service.accept(raw_submission)
     stored = service.repository.get("sub-001")
     report = DeclarationAnalyzer().analyze(stored, context)

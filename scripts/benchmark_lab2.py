@@ -69,7 +69,7 @@ def worker(path: Path, implementation: str) -> dict[str, object]:
               "wall_seconds": end - start, "score_calls": calls, "checksum": checksum}
     del index
     gc.collect()
-    # A separate identical pass measures peak allocated Python memory; timing above is untraced.
+
     tracemalloc.start()
     index = build_index(path, assignments)
     score_queries(index, compare)
@@ -98,7 +98,7 @@ def main() -> None:
             path = Path(tmp) / f"load-{size}.jsonl"
             write_load(path, size)
             for repeat in range(args.repeats):
-                # Alternate order to reduce systematic warm-cache bias.
+
                 order = ("before", "after") if repeat % 2 == 0 else ("after", "before")
                 for implementation in order:
                     output = subprocess.check_output([

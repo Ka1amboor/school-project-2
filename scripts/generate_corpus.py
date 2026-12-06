@@ -112,7 +112,7 @@ def main() -> None:
             pairs.append({"left_id": f"{family}-0", "right_id": sid, "split": split,
                           "derivation_relation": False, "template_only": False,
                           "reason": "Граничный пример; ожидается неопределённый результат"})
-    # A later version from the same student is not an inter-student candidate.
+
     version = dict(submissions[0], submission_id="family-01-v2")
     submissions.append(version)
     provenance.append(dict(provenance[0], submission_id="family-01-v2", variant="student_version",

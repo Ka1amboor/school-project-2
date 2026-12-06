@@ -1,0 +1,120 @@
+{
+  "environment": {
+    "python": "3.12.12 (main, Oct  9 2025, 11:07:00) [Clang 17.0.0 (clang-1700.6.3.2)]",
+    "platform": "macOS-15.3-arm64-arm-64bit",
+    "sqlite": "3.51.2"
+  },
+  "seed": 20261206,
+  "records": 20,
+  "concurrency_limit": 3,
+  "queue_limit": 20,
+  "repeats": 3,
+  "retry_policy": {
+    "max_attempts": 3,
+    "base_delay": 0.01,
+    "max_delay": 0.05,
+    "jitter": 0.2,
+    "seed": 20261206
+  },
+  "workload": {
+    "word-count": 12,
+    "flaky-plugin": 4,
+    "offline-plugin": 2,
+    "broken-plugin": 2
+  },
+  "timing_boundary": "JobRunner.run: subprocess, journal, backoff and report commit; admission excluded",
+  "samples": [
+    {
+      "max_attempts": 1,
+      "wall_seconds": 0.40318174997810274,
+      "throughput": 49.60541989087111,
+      "successful": 12,
+      "errors": 8,
+      "retries": 0,
+      "attempts": 20,
+      "max_active": 3,
+      "outcomes_hash": "42a757ac8d00127c97e1af7e6df3e6d79fc008c6545c4faf3f2d62fb0e66c9e7",
+      "repeat": 1
+    },
+    {
+      "max_attempts": 3,
+      "wall_seconds": 0.6929496250813827,
+      "throughput": 28.86212687921019,
+      "successful": 16,
+      "errors": 4,
+      "retries": 12,
+      "attempts": 32,
+      "max_active": 3,
+      "outcomes_hash": "49562360dc8723cb4d94f7bdf29b871b2cfdce36b1cdbdb280f1ba319b7eba7f",
+      "repeat": 1
+    },
+    {
+      "max_attempts": 3,
+      "wall_seconds": 0.6953168329782784,
+      "throughput": 28.76386569606434,
+      "successful": 16,
+      "errors": 4,
+      "retries": 12,
+      "attempts": 32,
+      "max_active": 3,
+      "outcomes_hash": "49562360dc8723cb4d94f7bdf29b871b2cfdce36b1cdbdb280f1ba319b7eba7f",
+      "repeat": 2
+    },
+    {
+      "max_attempts": 1,
+      "wall_seconds": 0.4064964579883963,
+      "throughput": 49.200920713978064,
+      "successful": 12,
+      "errors": 8,
+      "retries": 0,
+      "attempts": 20,
+      "max_active": 3,
+      "outcomes_hash": "42a757ac8d00127c97e1af7e6df3e6d79fc008c6545c4faf3f2d62fb0e66c9e7",
+      "repeat": 2
+    },
+    {
+      "max_attempts": 1,
+      "wall_seconds": 0.39330291689839214,
+      "throughput": 50.85138996100276,
+      "successful": 12,
+      "errors": 8,
+      "retries": 0,
+      "attempts": 20,
+      "max_active": 3,
+      "outcomes_hash": "42a757ac8d00127c97e1af7e6df3e6d79fc008c6545c4faf3f2d62fb0e66c9e7",
+      "repeat": 3
+    },
+    {
+      "max_attempts": 3,
+      "wall_seconds": 0.6871386669808999,
+      "throughput": 29.106206594186517,
+      "successful": 16,
+      "errors": 4,
+      "retries": 12,
+      "attempts": 32,
+      "max_active": 3,
+      "outcomes_hash": "49562360dc8723cb4d94f7bdf29b871b2cfdce36b1cdbdb280f1ba319b7eba7f",
+      "repeat": 3
+    }
+  ],
+  "medians": [
+    {
+      "max_attempts": 1,
+      "wall_seconds": 0.40318174997810274,
+      "throughput": 49.60541989087111,
+      "successful": 12,
+      "errors": 8,
+      "retries": 0,
+      "attempts": 20
+    },
+    {
+      "max_attempts": 3,
+      "wall_seconds": 0.6929496250813827,
+      "throughput": 28.86212687921019,
+      "successful": 16,
+      "errors": 4,
+      "retries": 12,
+      "attempts": 32
+    }
+  ]
+}

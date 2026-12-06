@@ -1,0 +1,178 @@
+{
+  "success": true,
+  "network": false,
+  "outside_source": true,
+  "human_check": false,
+  "checks": [
+    {
+      "command": [
+        "python",
+        "-m",
+        "pip",
+        "install",
+        "--no-index",
+        "--no-deps",
+        "/Users/a.lisnyak/PycharmProjects/school-project/wheels/school_lab-1.0.0-py3-none-any.whl"
+      ],
+      "stdout": "Processing /Users/a.lisnyak/PycharmProjects/school-project/wheels/school_lab-1.0.0-py3-none-any.whl\nInstalling collected packages: school-lab\nSuccessfully installed school-lab-1.0.0\n",
+      "stderr": "WARNING: The directory '/Users/a.lisnyak/Library/Caches/pip' or its parent directory is not owned or is not writable by the current user. The cache has been disabled. Check the permissions and owner of that directory. If executing pip with sudo, you should use sudo's -H flag.\n"
+    },
+    {
+      "command": [
+        "python",
+        "-c",
+        "import school_lab,sys; from pathlib import Path; from importlib.metadata import version; assert Path(school_lab.__file__).is_relative_to(sys.prefix); assert version('school-lab') == '1.0.0'; print('isolated 1.0.0 import OK')"
+      ],
+      "stdout": "isolated 1.0.0 import OK\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "python",
+        "-m",
+        "school_lab",
+        "--help"
+      ],
+      "stdout": "usage: school-lab [-h]\n                  {import,decide,decisions,student-report,diagnostics,logs,backup,restore,submit,status,report,cancel,run,analyze,evaluate}\n                  ...\n\nУчебные сдачи и анализ сходства — Python Core\n\npositional arguments:\n  {import,decide,decisions,student-report,diagnostics,logs,backup,restore,submit,status,report,cancel,run,analyze,evaluate}\n    import              Импорт файла сдач\n    decide              ЛР4: decide\n    decisions           ЛР4: decisions\n    student-report      ЛР4: student-report\n    diagnostics         ЛР4: diagnostics\n    logs                ЛР4: logs\n    backup              ЛР4: backup\n    restore             ЛР4: restore\n    submit              ЛР3: submit, постоянное SQLite-хранилище\n    status              ЛР3: status, постоянное SQLite-хранилище\n    report              ЛР3: report, постоянное SQLite-хранилище\n    cancel              ЛР3: cancel, постоянное SQLite-хранилище\n    run                 ЛР3: run, постоянное SQLite-хранилище\n    analyze             ЛР2: сравнение пар или top-k\n    evaluate            ЛР2: настройка порога и независимая оценка\n\noptions:\n  -h, --help            show this help message and exit\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "python",
+        "-m",
+        "school_lab",
+        "submit",
+        "/Users/a.lisnyak/PycharmProjects/school-project/data/submissions.jsonl",
+        "--db",
+        "/var/folders/ll/83__9c5s4pggdrwrr6r0ynzc0000gn/T/school-release-1-93asp905/school.sqlite"
+      ],
+      "stdout": "{\"accepted\": [\"sub-001\", \"sub-002\", \"sub-003\"], \"duplicate\": [], \"errors\": []}\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "python",
+        "-m",
+        "school_lab",
+        "analyze",
+        "--db",
+        "/var/folders/ll/83__9c5s4pggdrwrr6r0ynzc0000gn/T/school-release-1-93asp905/school.sqlite",
+        "--assignments",
+        "/Users/a.lisnyak/PycharmProjects/school-project/data/assignments.json",
+        "--plugins",
+        "/Users/a.lisnyak/PycharmProjects/school-project/data/lab4/plugins.json",
+        "--analyzer",
+        "flaky-plugin",
+        "--submission-id",
+        "sub-001",
+        "--key-prefix",
+        "offline",
+        "--retry-config",
+        "/Users/a.lisnyak/PycharmProjects/school-project/data/lab4/retry.json"
+      ],
+      "stdout": "{\"key_prefix\": \"offline\", \"admission_errors\": [], \"executor\": {\"concurrency_limit\": 3, \"max_active\": 1, \"processed\": [\"29f4663d-7316-4458-b57f-60b3cf672a00\"], \"recovered\": [], \"statuses\": {\"succeeded\": 1}, \"fatal_errors\": [], \"duration_ms\": 222.227, \"retries\": 2, \"acknowledged\": []}, \"jobs\": [{\"job_id\": \"29f4663d-7316-4458-b57f-60b3cf672a00\", \"submission_id\": \"sub-001\", \"analyzer_id\": \"flaky-plugin\", \"status\": \"succeeded\", \"attempt_no\": 3, \"error_code\": null, \"error_message\": null}]}\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "python",
+        "-m",
+        "school_lab",
+        "decide",
+        "29f4663d-7316-4458-b57f-60b3cf672a00",
+        "--db",
+        "/var/folders/ll/83__9c5s4pggdrwrr6r0ynzc0000gn/T/school-release-1-93asp905/school.sqlite",
+        "--teacher-id",
+        "teacher-01",
+        "--outcome",
+        "no_issue",
+        "--rationale",
+        "Проверено",
+        "--feedback",
+        "Работа принята"
+      ],
+      "stdout": "{\"decision_id\": \"a7410c0b-d6cf-47fb-a287-e72c00abfc0d\", \"report_id\": \"c25409ce-cb87-4ea3-ae3d-de81dbd82a2c\", \"teacher_id\": \"teacher-01\", \"outcome\": \"no_issue\", \"rationale\": \"Проверено\", \"created_at\": \"2026-12-06T16:27:09.078163+00:00\", \"public_feedback\": \"Работа принята\"}\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "python",
+        "-m",
+        "school_lab",
+        "student-report",
+        "29f4663d-7316-4458-b57f-60b3cf672a00",
+        "--db",
+        "/var/folders/ll/83__9c5s4pggdrwrr6r0ynzc0000gn/T/school-release-1-93asp905/school.sqlite",
+        "--student-id",
+        "student-001"
+      ],
+      "stdout": "{\"report\": {\"report_id\": \"c25409ce-cb87-4ea3-ae3d-de81dbd82a2c\", \"submission_id\": \"sub-001\", \"submission_hash\": \"4bf46d0d69e8685ca0eb86b8d12dfd6b224033d7f7b531645b2cd89add414d06\", \"analyzer_id\": \"flaky-plugin\", \"analyzer_version\": \"1.0\", \"config_hash\": \"bd0c417b34b95e5da2fc8dbef639274b30e9aa5d90869d11b0adabc5b7a21dd1\", \"findings\": [{\"kind\": \"rubric_feedback\", \"score\": null, \"evidence\": [{\"submission_id\": \"sub-001\", \"field\": \"text\", \"start_line\": 1, \"end_line\": 1}], \"explanation\": \"Слов в пояснении: 4. Это не оценка правильности решения.\"}], \"created_at\": \"2026-12-06T16:27:08.988995+00:00\", \"review_required\": false}, \"feedback\": [{\"decision_id\": \"a7410c0b-d6cf-47fb-a287-e72c00abfc0d\", \"outcome\": \"no_issue\", \"feedback\": \"Работа принята\", \"created_at\": \"2026-12-06T16:27:09.078163+00:00\"}]}\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "python",
+        "-m",
+        "school_lab",
+        "analyze",
+        "--db",
+        "/var/folders/ll/83__9c5s4pggdrwrr6r0ynzc0000gn/T/school-release-1-93asp905/school.sqlite",
+        "--assignments",
+        "/Users/a.lisnyak/PycharmProjects/school-project/data/assignments.json",
+        "--plugins",
+        "/Users/a.lisnyak/PycharmProjects/school-project/examples/plugins.json",
+        "--analyzer",
+        "line-count",
+        "--limit",
+        "1",
+        "--key-prefix",
+        "external"
+      ],
+      "stdout": "{\"key_prefix\": \"external\", \"admission_errors\": [], \"executor\": {\"concurrency_limit\": 3, \"max_active\": 1, \"processed\": [\"0dfe8fad-7481-44e0-bca5-ded9c8af74e1\"], \"recovered\": [], \"statuses\": {\"succeeded\": 1}, \"fatal_errors\": [], \"duration_ms\": 54.871, \"retries\": 0, \"acknowledged\": []}, \"jobs\": [{\"job_id\": \"0dfe8fad-7481-44e0-bca5-ded9c8af74e1\", \"submission_id\": \"sub-001\", \"analyzer_id\": \"line-count\", \"status\": \"succeeded\", \"attempt_no\": 1, \"error_code\": null, \"error_message\": null}]}\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "python",
+        "-m",
+        "school_lab",
+        "backup",
+        "--db",
+        "/var/folders/ll/83__9c5s4pggdrwrr6r0ynzc0000gn/T/school-release-1-93asp905/school.sqlite",
+        "--output",
+        "/var/folders/ll/83__9c5s4pggdrwrr6r0ynzc0000gn/T/school-release-1-93asp905/backup.sqlite"
+      ],
+      "stdout": "{\"status\": \"ok\", \"source\": \"/var/folders/ll/83__9c5s4pggdrwrr6r0ynzc0000gn/T/school-release-1-93asp905/school.sqlite\", \"destination\": \"/var/folders/ll/83__9c5s4pggdrwrr6r0ynzc0000gn/T/school-release-1-93asp905/backup.sqlite\"}\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "python",
+        "-m",
+        "school_lab",
+        "restore",
+        "--backup",
+        "/var/folders/ll/83__9c5s4pggdrwrr6r0ynzc0000gn/T/school-release-1-93asp905/backup.sqlite",
+        "--db",
+        "/var/folders/ll/83__9c5s4pggdrwrr6r0ynzc0000gn/T/school-release-1-93asp905/restored.sqlite"
+      ],
+      "stdout": "{\"status\": \"ok\", \"source\": \"/var/folders/ll/83__9c5s4pggdrwrr6r0ynzc0000gn/T/school-release-1-93asp905/backup.sqlite\", \"destination\": \"/var/folders/ll/83__9c5s4pggdrwrr6r0ynzc0000gn/T/school-release-1-93asp905/restored.sqlite\"}\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "python",
+        "-m",
+        "school_lab",
+        "student-report",
+        "29f4663d-7316-4458-b57f-60b3cf672a00",
+        "--db",
+        "/var/folders/ll/83__9c5s4pggdrwrr6r0ynzc0000gn/T/school-release-1-93asp905/restored.sqlite",
+        "--student-id",
+        "student-001"
+      ],
+      "stdout": "{\"report\": {\"report_id\": \"c25409ce-cb87-4ea3-ae3d-de81dbd82a2c\", \"submission_id\": \"sub-001\", \"submission_hash\": \"4bf46d0d69e8685ca0eb86b8d12dfd6b224033d7f7b531645b2cd89add414d06\", \"analyzer_id\": \"flaky-plugin\", \"analyzer_version\": \"1.0\", \"config_hash\": \"bd0c417b34b95e5da2fc8dbef639274b30e9aa5d90869d11b0adabc5b7a21dd1\", \"findings\": [{\"kind\": \"rubric_feedback\", \"score\": null, \"evidence\": [{\"submission_id\": \"sub-001\", \"field\": \"text\", \"start_line\": 1, \"end_line\": 1}], \"explanation\": \"Слов в пояснении: 4. Это не оценка правильности решения.\"}], \"created_at\": \"2026-12-06T16:27:08.988995+00:00\", \"review_required\": false}, \"feedback\": [{\"decision_id\": \"a7410c0b-d6cf-47fb-a287-e72c00abfc0d\", \"outcome\": \"no_issue\", \"feedback\": \"Работа принята\", \"created_at\": \"2026-12-06T16:27:09.078163+00:00\"}]}\n",
+      "stderr": ""
+    }
+  ]
+}

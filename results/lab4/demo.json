@@ -1,0 +1,720 @@
+{
+  "batch": {
+    "concurrency_limit": 3,
+    "max_active": 3,
+    "processed": [
+      "019f132c-53bf-4cea-a8a5-4eb2b355553a",
+      "7a3b6bdf-b4e7-41e3-9394-fb4c4fbc7461",
+      "81e5a2b6-f3b4-49a6-b753-b9ac2bb0ac74"
+    ],
+    "recovered": [],
+    "statuses": {
+      "succeeded": 2,
+      "failed": 1
+    },
+    "fatal_errors": [],
+    "duration_ms": 233.993,
+    "retries": 2,
+    "acknowledged": []
+  },
+  "crash_windows": [
+    {
+      "point": "after_compute",
+      "exit_code": 91,
+      "job_id": "54c8113e-0b11-4715-b7be-f4f3a7aabc63",
+      "before_status": "running",
+      "after_status": "succeeded",
+      "report_before": null,
+      "report_after": "05dca25c-662f-42ff-8008-92b422f4a926",
+      "attempts": 2,
+      "recovery": {
+        "concurrency_limit": 3,
+        "max_active": 1,
+        "processed": [
+          "54c8113e-0b11-4715-b7be-f4f3a7aabc63"
+        ],
+        "recovered": [
+          "54c8113e-0b11-4715-b7be-f4f3a7aabc63"
+        ],
+        "statuses": {
+          "succeeded": 1
+        },
+        "fatal_errors": [],
+        "duration_ms": 58.307,
+        "retries": 1,
+        "acknowledged": []
+      }
+    },
+    {
+      "point": "after_save",
+      "exit_code": 92,
+      "job_id": "abfe7c5e-b044-41cb-9d08-19159d4beec5",
+      "before_status": "succeeded",
+      "after_status": "succeeded",
+      "report_before": "1d562510-576d-4ce8-ac41-580caf3e9022",
+      "report_after": "1d562510-576d-4ce8-ac41-580caf3e9022",
+      "attempts": 1,
+      "recovery": {
+        "concurrency_limit": 3,
+        "max_active": 0,
+        "processed": [],
+        "recovered": [],
+        "statuses": {},
+        "fatal_errors": [],
+        "duration_ms": 1.256,
+        "retries": 0,
+        "acknowledged": [
+          "abfe7c5e-b044-41cb-9d08-19159d4beec5"
+        ]
+      }
+    }
+  ],
+  "student_view": {
+    "report": {
+      "report_id": "5504d88e-b07b-4c58-a3c6-08e2b94ed075",
+      "submission_id": "sub-001",
+      "submission_hash": "4bf46d0d69e8685ca0eb86b8d12dfd6b224033d7f7b531645b2cd89add414d06",
+      "analyzer_id": "word-count",
+      "analyzer_version": "1.0",
+      "config_hash": "73fa5b8409844493d8e54d40407d0d033dda669e6d17ca53797efa977abef2a5",
+      "findings": [
+        {
+          "kind": "rubric_feedback",
+          "score": null,
+          "evidence": [
+            {
+              "submission_id": "sub-001",
+              "field": "text",
+              "start_line": 1,
+              "end_line": 1
+            }
+          ],
+          "explanation": "Слов в пояснении: 4. Это не оценка правильности решения."
+        }
+      ],
+      "created_at": "2026-12-06T16:27:04.542727+00:00",
+      "review_required": false
+    },
+    "feedback": [
+      {
+        "decision_id": "33ed09a3-aea6-4d50-b01f-ae868293b59d",
+        "outcome": "needs_clarification",
+        "feedback": "Поясните алгоритм на защите",
+        "created_at": "2026-12-06T16:27:05.953136+00:00"
+      },
+      {
+        "decision_id": "ed3d000e-83fd-46ca-a4cb-80c94ef54b10",
+        "outcome": "no_issue",
+        "feedback": "Работа принята",
+        "created_at": "2026-12-06T16:27:06.038797+00:00"
+      }
+    ]
+  },
+  "backup_restore_equal": true,
+  "diagnostics": {
+    "jobs_total": 7,
+    "jobs_by_status": {
+      "succeeded": 4,
+      "failed": 3
+    },
+    "attempts_total": 12,
+    "retries": 5,
+    "processing_time_ms": 618.588,
+    "unfinished_jobs": [],
+    "unacknowledged_results": [],
+    "errors": [
+      {
+        "job_id": "7a3b6bdf-b4e7-41e3-9394-fb4c4fbc7461",
+        "correlation_id": "ee353f9b-288d-483e-8b66-d5561a01a027",
+        "attempt_no": 1,
+        "status": "failed",
+        "error_code": "plugin_failure"
+      },
+      {
+        "job_id": "42f28cd9-a1e8-4e4b-922a-a7f51a84ae83",
+        "correlation_id": "f1d0f7f7-10f0-4c00-a33d-95a3f2a15354",
+        "attempt_no": 3,
+        "status": "failed",
+        "error_code": "dependency_unavailable"
+      },
+      {
+        "job_id": "f26d5f6a-00c5-46fe-8c8f-ef6f3753ba08",
+        "correlation_id": "464d000a-dded-4208-8410-ba7715ad4b4f",
+        "attempt_no": 1,
+        "status": "failed",
+        "error_code": "invalid_code"
+      }
+    ],
+    "attempts": [
+      {
+        "job_id": "019f132c-53bf-4cea-a8a5-4eb2b355553a",
+        "attempt_no": 1,
+        "status": "succeeded",
+        "phase": "finished",
+        "started_at": "2026-12-06T16:27:04.490147+00:00",
+        "finished_at": "2026-12-06T16:27:04.550525+00:00",
+        "duration_ms": 57.49724991619587,
+        "error_code": null,
+        "error_kind": null
+      },
+      {
+        "job_id": "42f28cd9-a1e8-4e4b-922a-a7f51a84ae83",
+        "attempt_no": 1,
+        "status": "failed",
+        "phase": "finished",
+        "started_at": "2026-12-06T16:27:04.811247+00:00",
+        "finished_at": "2026-12-06T16:27:04.863963+00:00",
+        "duration_ms": 52.3147500352934,
+        "error_code": "dependency_unavailable",
+        "error_kind": "transient"
+      },
+      {
+        "job_id": "42f28cd9-a1e8-4e4b-922a-a7f51a84ae83",
+        "attempt_no": 2,
+        "status": "failed",
+        "phase": "finished",
+        "started_at": "2026-12-06T16:27:04.886035+00:00",
+        "finished_at": "2026-12-06T16:27:04.941980+00:00",
+        "duration_ms": 55.632208939641714,
+        "error_code": "dependency_unavailable",
+        "error_kind": "transient"
+      },
+      {
+        "job_id": "42f28cd9-a1e8-4e4b-922a-a7f51a84ae83",
+        "attempt_no": 3,
+        "status": "failed",
+        "phase": "finished",
+        "started_at": "2026-12-06T16:27:04.988712+00:00",
+        "finished_at": "2026-12-06T16:27:05.045919+00:00",
+        "duration_ms": 56.70666694641113,
+        "error_code": "dependency_unavailable",
+        "error_kind": "transient"
+      },
+      {
+        "job_id": "54c8113e-0b11-4715-b7be-f4f3a7aabc63",
+        "attempt_no": 1,
+        "status": "interrupted",
+        "phase": "finished",
+        "started_at": "2026-12-06T16:27:05.361795+00:00",
+        "finished_at": "2026-12-06T16:27:05.501389+00:00",
+        "duration_ms": null,
+        "error_code": "interrupted",
+        "error_kind": "transient"
+      },
+      {
+        "job_id": "54c8113e-0b11-4715-b7be-f4f3a7aabc63",
+        "attempt_no": 2,
+        "status": "succeeded",
+        "phase": "finished",
+        "started_at": "2026-12-06T16:27:05.502467+00:00",
+        "finished_at": "2026-12-06T16:27:05.558792+00:00",
+        "duration_ms": 55.26425002608448,
+        "error_code": null,
+        "error_kind": null
+      },
+      {
+        "job_id": "7a3b6bdf-b4e7-41e3-9394-fb4c4fbc7461",
+        "attempt_no": 1,
+        "status": "failed",
+        "phase": "finished",
+        "started_at": "2026-12-06T16:27:04.491221+00:00",
+        "finished_at": "2026-12-06T16:27:04.551698+00:00",
+        "duration_ms": 59.68499998562038,
+        "error_code": "plugin_failure",
+        "error_kind": "permanent"
+      },
+      {
+        "job_id": "81e5a2b6-f3b4-49a6-b753-b9ac2bb0ac74",
+        "attempt_no": 1,
+        "status": "failed",
+        "phase": "finished",
+        "started_at": "2026-12-06T16:27:04.491495+00:00",
+        "finished_at": "2026-12-06T16:27:04.551912+00:00",
+        "duration_ms": 59.93558303453028,
+        "error_code": "dependency_unavailable",
+        "error_kind": "transient"
+      },
+      {
+        "job_id": "81e5a2b6-f3b4-49a6-b753-b9ac2bb0ac74",
+        "attempt_no": 2,
+        "status": "failed",
+        "phase": "finished",
+        "started_at": "2026-12-06T16:27:04.574605+00:00",
+        "finished_at": "2026-12-06T16:27:04.627332+00:00",
+        "duration_ms": 52.3769169813022,
+        "error_code": "dependency_unavailable",
+        "error_kind": "transient"
+      },
+      {
+        "job_id": "81e5a2b6-f3b4-49a6-b753-b9ac2bb0ac74",
+        "attempt_no": 3,
+        "status": "succeeded",
+        "phase": "finished",
+        "started_at": "2026-12-06T16:27:04.666746+00:00",
+        "finished_at": "2026-12-06T16:27:04.722758+00:00",
+        "duration_ms": 55.05345796700567,
+        "error_code": null,
+        "error_kind": null
+      },
+      {
+        "job_id": "abfe7c5e-b044-41cb-9d08-19159d4beec5",
+        "attempt_no": 3,
+        "status": "succeeded",
+        "phase": "finished",
+        "started_at": "2026-12-06T16:27:05.645935+00:00",
+        "finished_at": "2026-12-06T16:27:05.699973+00:00",
+        "duration_ms": 53.08508290909231,
+        "error_code": null,
+        "error_kind": null
+      },
+      {
+        "job_id": "f26d5f6a-00c5-46fe-8c8f-ef6f3753ba08",
+        "attempt_no": 1,
+        "status": "failed",
+        "phase": "finished",
+        "started_at": "2026-12-06T16:27:05.213354+00:00",
+        "finished_at": "2026-12-06T16:27:05.274978+00:00",
+        "duration_ms": 61.036417027935386,
+        "error_code": "invalid_code",
+        "error_kind": "permanent"
+      }
+    ]
+  },
+  "commands": [
+    {
+      "command": [
+        "python",
+        "-m",
+        "school_lab",
+        "submit",
+        "/Users/a.lisnyak/PycharmProjects/school-project/data/submissions.jsonl",
+        "--db",
+        "/var/folders/ll/83__9c5s4pggdrwrr6r0ynzc0000gn/T/school-lab4-demo-0r82q_lv/school.sqlite"
+      ],
+      "exit_code": 0,
+      "stdout": "{\"accepted\": [\"sub-001\", \"sub-002\", \"sub-003\"], \"duplicate\": [], \"errors\": []}\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "python",
+        "-m",
+        "school_lab",
+        "analyze",
+        "--db",
+        "/var/folders/ll/83__9c5s4pggdrwrr6r0ynzc0000gn/T/school-lab4-demo-0r82q_lv/school.sqlite",
+        "--assignments",
+        "/Users/a.lisnyak/PycharmProjects/school-project/data/assignments.json",
+        "--plugins",
+        "/Users/a.lisnyak/PycharmProjects/school-project/data/lab4/plugins.json",
+        "--retry-config",
+        "/Users/a.lisnyak/PycharmProjects/school-project/data/lab4/retry.json",
+        "--submission-id",
+        "sub-001",
+        "--analyzer",
+        "word-count",
+        "--idempotency-key",
+        "word-count",
+        "--enqueue-only"
+      ],
+      "exit_code": 0,
+      "stdout": "{\"key_prefix\": \"batch-620121e6-69ee-4c3d-9f5e-2319774c6630\", \"admission_errors\": [], \"jobs\": [{\"job_id\": \"019f132c-53bf-4cea-a8a5-4eb2b355553a\", \"submission_id\": \"sub-001\", \"analyzer_id\": \"word-count\", \"status\": \"pending\", \"attempt_no\": 1, \"error_code\": null, \"error_message\": null}]}\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "python",
+        "-m",
+        "school_lab",
+        "analyze",
+        "--db",
+        "/var/folders/ll/83__9c5s4pggdrwrr6r0ynzc0000gn/T/school-lab4-demo-0r82q_lv/school.sqlite",
+        "--assignments",
+        "/Users/a.lisnyak/PycharmProjects/school-project/data/assignments.json",
+        "--plugins",
+        "/Users/a.lisnyak/PycharmProjects/school-project/data/lab4/plugins.json",
+        "--retry-config",
+        "/Users/a.lisnyak/PycharmProjects/school-project/data/lab4/retry.json",
+        "--submission-id",
+        "sub-002",
+        "--analyzer",
+        "broken-plugin",
+        "--idempotency-key",
+        "broken-plugin",
+        "--enqueue-only"
+      ],
+      "exit_code": 0,
+      "stdout": "{\"key_prefix\": \"batch-b504912c-4713-487c-9e5a-59ac75e58dca\", \"admission_errors\": [], \"jobs\": [{\"job_id\": \"7a3b6bdf-b4e7-41e3-9394-fb4c4fbc7461\", \"submission_id\": \"sub-002\", \"analyzer_id\": \"broken-plugin\", \"status\": \"pending\", \"attempt_no\": 1, \"error_code\": null, \"error_message\": null}]}\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "python",
+        "-m",
+        "school_lab",
+        "analyze",
+        "--db",
+        "/var/folders/ll/83__9c5s4pggdrwrr6r0ynzc0000gn/T/school-lab4-demo-0r82q_lv/school.sqlite",
+        "--assignments",
+        "/Users/a.lisnyak/PycharmProjects/school-project/data/assignments.json",
+        "--plugins",
+        "/Users/a.lisnyak/PycharmProjects/school-project/data/lab4/plugins.json",
+        "--retry-config",
+        "/Users/a.lisnyak/PycharmProjects/school-project/data/lab4/retry.json",
+        "--submission-id",
+        "sub-003",
+        "--analyzer",
+        "flaky-plugin",
+        "--idempotency-key",
+        "flaky-plugin",
+        "--enqueue-only"
+      ],
+      "exit_code": 0,
+      "stdout": "{\"key_prefix\": \"batch-200a5677-d47e-4c50-9cc1-5540916e7afe\", \"admission_errors\": [], \"jobs\": [{\"job_id\": \"81e5a2b6-f3b4-49a6-b753-b9ac2bb0ac74\", \"submission_id\": \"sub-003\", \"analyzer_id\": \"flaky-plugin\", \"status\": \"pending\", \"attempt_no\": 1, \"error_code\": null, \"error_message\": null}]}\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "python",
+        "-m",
+        "school_lab",
+        "run",
+        "--db",
+        "/var/folders/ll/83__9c5s4pggdrwrr6r0ynzc0000gn/T/school-lab4-demo-0r82q_lv/school.sqlite",
+        "--concurrency-limit",
+        "3"
+      ],
+      "exit_code": 1,
+      "stdout": "{\"executor\": {\"concurrency_limit\": 3, \"max_active\": 3, \"processed\": [\"019f132c-53bf-4cea-a8a5-4eb2b355553a\", \"7a3b6bdf-b4e7-41e3-9394-fb4c4fbc7461\", \"81e5a2b6-f3b4-49a6-b753-b9ac2bb0ac74\"], \"recovered\": [], \"statuses\": {\"succeeded\": 2, \"failed\": 1}, \"fatal_errors\": [], \"duration_ms\": 233.993, \"retries\": 2, \"acknowledged\": []}, \"jobs\": [{\"job_id\": \"019f132c-53bf-4cea-a8a5-4eb2b355553a\", \"submission_id\": \"sub-001\", \"analyzer_id\": \"word-count\", \"status\": \"succeeded\", \"attempt_no\": 1, \"error_code\": null, \"error_message\": null}, {\"job_id\": \"7a3b6bdf-b4e7-41e3-9394-fb4c4fbc7461\", \"submission_id\": \"sub-002\", \"analyzer_id\": \"broken-plugin\", \"status\": \"failed\", \"attempt_no\": 1, \"error_code\": \"plugin_failure\", \"error_message\": \"Ошибка подключённого plugin\"}, {\"job_id\": \"81e5a2b6-f3b4-49a6-b753-b9ac2bb0ac74\", \"submission_id\": \"sub-003\", \"analyzer_id\": \"flaky-plugin\", \"status\": \"succeeded\", \"attempt_no\": 3, \"error_code\": null, \"error_message\": null}]}\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "python",
+        "-m",
+        "school_lab",
+        "analyze",
+        "--db",
+        "/var/folders/ll/83__9c5s4pggdrwrr6r0ynzc0000gn/T/school-lab4-demo-0r82q_lv/school.sqlite",
+        "--assignments",
+        "/Users/a.lisnyak/PycharmProjects/school-project/data/assignments.json",
+        "--plugins",
+        "/Users/a.lisnyak/PycharmProjects/school-project/data/lab4/plugins.json",
+        "--retry-config",
+        "/Users/a.lisnyak/PycharmProjects/school-project/data/lab4/retry.json",
+        "--submission-id",
+        "sub-001",
+        "--analyzer",
+        "offline-plugin",
+        "--idempotency-key",
+        "offline"
+      ],
+      "exit_code": 1,
+      "stdout": "{\"key_prefix\": \"batch-1e0596dd-fb15-450f-aaab-5d18e81770fc\", \"admission_errors\": [], \"executor\": {\"concurrency_limit\": 3, \"max_active\": 1, \"processed\": [\"42f28cd9-a1e8-4e4b-922a-a7f51a84ae83\"], \"recovered\": [], \"statuses\": {\"failed\": 1}, \"fatal_errors\": [], \"duration_ms\": 235.455, \"retries\": 2, \"acknowledged\": []}, \"jobs\": [{\"job_id\": \"42f28cd9-a1e8-4e4b-922a-a7f51a84ae83\", \"submission_id\": \"sub-001\", \"analyzer_id\": \"offline-plugin\", \"status\": \"failed\", \"attempt_no\": 3, \"error_code\": \"dependency_unavailable\", \"error_message\": \"Зависимость временно недоступна\"}]}\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "python",
+        "-m",
+        "school_lab",
+        "submit",
+        "/var/folders/ll/83__9c5s4pggdrwrr6r0ynzc0000gn/T/school-lab4-demo-0r82q_lv/invalid-code.jsonl",
+        "--db",
+        "/var/folders/ll/83__9c5s4pggdrwrr6r0ynzc0000gn/T/school-lab4-demo-0r82q_lv/school.sqlite"
+      ],
+      "exit_code": 0,
+      "stdout": "{\"accepted\": [\"invalid-code\"], \"duplicate\": [], \"errors\": []}\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "python",
+        "-m",
+        "school_lab",
+        "analyze",
+        "--db",
+        "/var/folders/ll/83__9c5s4pggdrwrr6r0ynzc0000gn/T/school-lab4-demo-0r82q_lv/school.sqlite",
+        "--assignments",
+        "/Users/a.lisnyak/PycharmProjects/school-project/data/assignments.json",
+        "--plugins",
+        "/Users/a.lisnyak/PycharmProjects/school-project/data/lab4/plugins.json",
+        "--retry-config",
+        "/Users/a.lisnyak/PycharmProjects/school-project/data/lab4/retry.json",
+        "--submission-id",
+        "invalid-code",
+        "--analyzer",
+        "ast",
+        "--idempotency-key",
+        "invalid"
+      ],
+      "exit_code": 1,
+      "stdout": "{\"key_prefix\": \"batch-b514484b-f832-40e7-b74f-f66ceba4e6f4\", \"admission_errors\": [], \"executor\": {\"concurrency_limit\": 3, \"max_active\": 1, \"processed\": [\"f26d5f6a-00c5-46fe-8c8f-ef6f3753ba08\"], \"recovered\": [], \"statuses\": {\"failed\": 1}, \"fatal_errors\": [], \"duration_ms\": 62.511, \"retries\": 0, \"acknowledged\": []}, \"jobs\": [{\"job_id\": \"f26d5f6a-00c5-46fe-8c8f-ef6f3753ba08\", \"submission_id\": \"invalid-code\", \"analyzer_id\": \"ast\", \"status\": \"failed\", \"attempt_no\": 1, \"error_code\": \"invalid_code\", \"error_message\": \"Код не может быть обработан выбранным анализатором\"}]}\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "python",
+        "-m",
+        "school_lab",
+        "analyze",
+        "--db",
+        "/var/folders/ll/83__9c5s4pggdrwrr6r0ynzc0000gn/T/school-lab4-demo-0r82q_lv/school.sqlite",
+        "--assignments",
+        "/Users/a.lisnyak/PycharmProjects/school-project/data/assignments.json",
+        "--plugins",
+        "/Users/a.lisnyak/PycharmProjects/school-project/data/lab4/plugins.json",
+        "--retry-config",
+        "/Users/a.lisnyak/PycharmProjects/school-project/data/lab4/retry.json",
+        "--submission-id",
+        "sub-001",
+        "--analyzer",
+        "length",
+        "--idempotency-key",
+        "after_compute",
+        "--simulate-crash",
+        "after_compute"
+      ],
+      "exit_code": 91,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "python",
+        "-m",
+        "school_lab",
+        "run",
+        "--db",
+        "/var/folders/ll/83__9c5s4pggdrwrr6r0ynzc0000gn/T/school-lab4-demo-0r82q_lv/school.sqlite"
+      ],
+      "exit_code": 0,
+      "stdout": "{\"executor\": {\"concurrency_limit\": 3, \"max_active\": 1, \"processed\": [\"54c8113e-0b11-4715-b7be-f4f3a7aabc63\"], \"recovered\": [\"54c8113e-0b11-4715-b7be-f4f3a7aabc63\"], \"statuses\": {\"succeeded\": 1}, \"fatal_errors\": [], \"duration_ms\": 58.307, \"retries\": 1, \"acknowledged\": []}, \"jobs\": [{\"job_id\": \"54c8113e-0b11-4715-b7be-f4f3a7aabc63\", \"submission_id\": \"sub-001\", \"analyzer_id\": \"length\", \"status\": \"succeeded\", \"attempt_no\": 2, \"error_code\": null, \"error_message\": null}, {\"job_id\": \"54c8113e-0b11-4715-b7be-f4f3a7aabc63\", \"submission_id\": \"sub-001\", \"analyzer_id\": \"length\", \"status\": \"succeeded\", \"attempt_no\": 2, \"error_code\": null, \"error_message\": null}]}\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "python",
+        "-m",
+        "school_lab",
+        "analyze",
+        "--db",
+        "/var/folders/ll/83__9c5s4pggdrwrr6r0ynzc0000gn/T/school-lab4-demo-0r82q_lv/school.sqlite",
+        "--assignments",
+        "/Users/a.lisnyak/PycharmProjects/school-project/data/assignments.json",
+        "--plugins",
+        "/Users/a.lisnyak/PycharmProjects/school-project/data/lab4/plugins.json",
+        "--retry-config",
+        "/Users/a.lisnyak/PycharmProjects/school-project/data/lab4/retry.json",
+        "--submission-id",
+        "sub-001",
+        "--analyzer",
+        "length",
+        "--idempotency-key",
+        "after_save",
+        "--simulate-crash",
+        "after_save"
+      ],
+      "exit_code": 92,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "python",
+        "-m",
+        "school_lab",
+        "run",
+        "--db",
+        "/var/folders/ll/83__9c5s4pggdrwrr6r0ynzc0000gn/T/school-lab4-demo-0r82q_lv/school.sqlite"
+      ],
+      "exit_code": 0,
+      "stdout": "{\"executor\": {\"concurrency_limit\": 3, \"max_active\": 0, \"processed\": [], \"recovered\": [], \"statuses\": {}, \"fatal_errors\": [], \"duration_ms\": 1.256, \"retries\": 0, \"acknowledged\": [\"abfe7c5e-b044-41cb-9d08-19159d4beec5\"]}, \"jobs\": []}\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "python",
+        "-m",
+        "school_lab",
+        "report",
+        "019f132c-53bf-4cea-a8a5-4eb2b355553a",
+        "--db",
+        "/var/folders/ll/83__9c5s4pggdrwrr6r0ynzc0000gn/T/school-lab4-demo-0r82q_lv/school.sqlite"
+      ],
+      "exit_code": 0,
+      "stdout": "{\"report_id\": \"5504d88e-b07b-4c58-a3c6-08e2b94ed075\", \"submission_id\": \"sub-001\", \"submission_hash\": \"4bf46d0d69e8685ca0eb86b8d12dfd6b224033d7f7b531645b2cd89add414d06\", \"analyzer_id\": \"word-count\", \"analyzer_version\": \"1.0\", \"config_hash\": \"73fa5b8409844493d8e54d40407d0d033dda669e6d17ca53797efa977abef2a5\", \"findings\": [{\"kind\": \"rubric_feedback\", \"score\": null, \"evidence\": [{\"submission_id\": \"sub-001\", \"field\": \"text\", \"start_line\": 1, \"end_line\": 1}], \"explanation\": \"Слов в пояснении: 4. Это не оценка правильности решения.\"}], \"created_at\": \"2026-12-06T16:27:04.542727+00:00\", \"review_required\": false}\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "python",
+        "-m",
+        "school_lab",
+        "decide",
+        "019f132c-53bf-4cea-a8a5-4eb2b355553a",
+        "--db",
+        "/var/folders/ll/83__9c5s4pggdrwrr6r0ynzc0000gn/T/school-lab4-demo-0r82q_lv/school.sqlite",
+        "--teacher-id",
+        "teacher-01",
+        "--outcome",
+        "needs_clarification",
+        "--rationale",
+        "Нужно пояснение выбранного алгоритма",
+        "--feedback",
+        "Поясните алгоритм на защите"
+      ],
+      "exit_code": 0,
+      "stdout": "{\"decision_id\": \"33ed09a3-aea6-4d50-b01f-ae868293b59d\", \"report_id\": \"5504d88e-b07b-4c58-a3c6-08e2b94ed075\", \"teacher_id\": \"teacher-01\", \"outcome\": \"needs_clarification\", \"rationale\": \"Нужно пояснение выбранного алгоритма\", \"created_at\": \"2026-12-06T16:27:05.953136+00:00\", \"public_feedback\": \"Поясните алгоритм на защите\"}\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "python",
+        "-m",
+        "school_lab",
+        "decide",
+        "019f132c-53bf-4cea-a8a5-4eb2b355553a",
+        "--db",
+        "/var/folders/ll/83__9c5s4pggdrwrr6r0ynzc0000gn/T/school-lab4-demo-0r82q_lv/school.sqlite",
+        "--teacher-id",
+        "teacher-01",
+        "--outcome",
+        "no_issue",
+        "--rationale",
+        "Пояснение получено, проверено преподавателем",
+        "--feedback",
+        "Работа принята"
+      ],
+      "exit_code": 0,
+      "stdout": "{\"decision_id\": \"ed3d000e-83fd-46ca-a4cb-80c94ef54b10\", \"report_id\": \"5504d88e-b07b-4c58-a3c6-08e2b94ed075\", \"teacher_id\": \"teacher-01\", \"outcome\": \"no_issue\", \"rationale\": \"Пояснение получено, проверено преподавателем\", \"created_at\": \"2026-12-06T16:27:06.038797+00:00\", \"public_feedback\": \"Работа принята\"}\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "python",
+        "-m",
+        "school_lab",
+        "decide",
+        "019f132c-53bf-4cea-a8a5-4eb2b355553a",
+        "--db",
+        "/var/folders/ll/83__9c5s4pggdrwrr6r0ynzc0000gn/T/school-lab4-demo-0r82q_lv/school.sqlite",
+        "--teacher-id",
+        "teacher-01",
+        "--outcome",
+        "policy_violation"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "{\"code\": \"invalid_request\", \"message\": \"Для policy_violation требуется непустое rationale\"}\n"
+    },
+    {
+      "command": [
+        "python",
+        "-m",
+        "school_lab",
+        "student-report",
+        "019f132c-53bf-4cea-a8a5-4eb2b355553a",
+        "--db",
+        "/var/folders/ll/83__9c5s4pggdrwrr6r0ynzc0000gn/T/school-lab4-demo-0r82q_lv/school.sqlite",
+        "--student-id",
+        "student-001"
+      ],
+      "exit_code": 0,
+      "stdout": "{\"report\": {\"report_id\": \"5504d88e-b07b-4c58-a3c6-08e2b94ed075\", \"submission_id\": \"sub-001\", \"submission_hash\": \"4bf46d0d69e8685ca0eb86b8d12dfd6b224033d7f7b531645b2cd89add414d06\", \"analyzer_id\": \"word-count\", \"analyzer_version\": \"1.0\", \"config_hash\": \"73fa5b8409844493d8e54d40407d0d033dda669e6d17ca53797efa977abef2a5\", \"findings\": [{\"kind\": \"rubric_feedback\", \"score\": null, \"evidence\": [{\"submission_id\": \"sub-001\", \"field\": \"text\", \"start_line\": 1, \"end_line\": 1}], \"explanation\": \"Слов в пояснении: 4. Это не оценка правильности решения.\"}], \"created_at\": \"2026-12-06T16:27:04.542727+00:00\", \"review_required\": false}, \"feedback\": [{\"decision_id\": \"33ed09a3-aea6-4d50-b01f-ae868293b59d\", \"outcome\": \"needs_clarification\", \"feedback\": \"Поясните алгоритм на защите\", \"created_at\": \"2026-12-06T16:27:05.953136+00:00\"}, {\"decision_id\": \"ed3d000e-83fd-46ca-a4cb-80c94ef54b10\", \"outcome\": \"no_issue\", \"feedback\": \"Работа принята\", \"created_at\": \"2026-12-06T16:27:06.038797+00:00\"}]}\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "python",
+        "-m",
+        "school_lab",
+        "student-report",
+        "019f132c-53bf-4cea-a8a5-4eb2b355553a",
+        "--db",
+        "/var/folders/ll/83__9c5s4pggdrwrr6r0ynzc0000gn/T/school-lab4-demo-0r82q_lv/school.sqlite",
+        "--student-id",
+        "other"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "{\"code\": \"not_found\", \"message\": \"Отчёт не найден\"}\n"
+    },
+    {
+      "command": [
+        "python",
+        "-m",
+        "school_lab",
+        "backup",
+        "--db",
+        "/var/folders/ll/83__9c5s4pggdrwrr6r0ynzc0000gn/T/school-lab4-demo-0r82q_lv/school.sqlite",
+        "--output",
+        "/var/folders/ll/83__9c5s4pggdrwrr6r0ynzc0000gn/T/school-lab4-demo-0r82q_lv/backup.sqlite"
+      ],
+      "exit_code": 0,
+      "stdout": "{\"status\": \"ok\", \"source\": \"/var/folders/ll/83__9c5s4pggdrwrr6r0ynzc0000gn/T/school-lab4-demo-0r82q_lv/school.sqlite\", \"destination\": \"/var/folders/ll/83__9c5s4pggdrwrr6r0ynzc0000gn/T/school-lab4-demo-0r82q_lv/backup.sqlite\"}\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "python",
+        "-m",
+        "school_lab",
+        "restore",
+        "--backup",
+        "/var/folders/ll/83__9c5s4pggdrwrr6r0ynzc0000gn/T/school-lab4-demo-0r82q_lv/backup.sqlite",
+        "--db",
+        "/var/folders/ll/83__9c5s4pggdrwrr6r0ynzc0000gn/T/school-lab4-demo-0r82q_lv/restored.sqlite"
+      ],
+      "exit_code": 0,
+      "stdout": "{\"status\": \"ok\", \"source\": \"/var/folders/ll/83__9c5s4pggdrwrr6r0ynzc0000gn/T/school-lab4-demo-0r82q_lv/backup.sqlite\", \"destination\": \"/var/folders/ll/83__9c5s4pggdrwrr6r0ynzc0000gn/T/school-lab4-demo-0r82q_lv/restored.sqlite\"}\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "python",
+        "-m",
+        "school_lab",
+        "student-report",
+        "019f132c-53bf-4cea-a8a5-4eb2b355553a",
+        "--db",
+        "/var/folders/ll/83__9c5s4pggdrwrr6r0ynzc0000gn/T/school-lab4-demo-0r82q_lv/restored.sqlite",
+        "--student-id",
+        "student-001"
+      ],
+      "exit_code": 0,
+      "stdout": "{\"report\": {\"report_id\": \"5504d88e-b07b-4c58-a3c6-08e2b94ed075\", \"submission_id\": \"sub-001\", \"submission_hash\": \"4bf46d0d69e8685ca0eb86b8d12dfd6b224033d7f7b531645b2cd89add414d06\", \"analyzer_id\": \"word-count\", \"analyzer_version\": \"1.0\", \"config_hash\": \"73fa5b8409844493d8e54d40407d0d033dda669e6d17ca53797efa977abef2a5\", \"findings\": [{\"kind\": \"rubric_feedback\", \"score\": null, \"evidence\": [{\"submission_id\": \"sub-001\", \"field\": \"text\", \"start_line\": 1, \"end_line\": 1}], \"explanation\": \"Слов в пояснении: 4. Это не оценка правильности решения.\"}], \"created_at\": \"2026-12-06T16:27:04.542727+00:00\", \"review_required\": false}, \"feedback\": [{\"decision_id\": \"33ed09a3-aea6-4d50-b01f-ae868293b59d\", \"outcome\": \"needs_clarification\", \"feedback\": \"Поясните алгоритм на защите\", \"created_at\": \"2026-12-06T16:27:05.953136+00:00\"}, {\"decision_id\": \"ed3d000e-83fd-46ca-a4cb-80c94ef54b10\", \"outcome\": \"no_issue\", \"feedback\": \"Работа принята\", \"created_at\": \"2026-12-06T16:27:06.038797+00:00\"}]}\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "python",
+        "-m",
+        "school_lab",
+        "diagnostics",
+        "--db",
+        "/var/folders/ll/83__9c5s4pggdrwrr6r0ynzc0000gn/T/school-lab4-demo-0r82q_lv/school.sqlite",
+        "--output",
+        "/Users/a.lisnyak/PycharmProjects/school-project/results/lab4/diagnostics.json"
+      ],
+      "exit_code": 0,
+      "stdout": "{\"jobs_total\": 7, \"jobs_by_status\": {\"succeeded\": 4, \"failed\": 3}, \"attempts_total\": 12, \"retries\": 5, \"processing_time_ms\": 618.588, \"unfinished_jobs\": [], \"unacknowledged_results\": [], \"errors\": [{\"job_id\": \"7a3b6bdf-b4e7-41e3-9394-fb4c4fbc7461\", \"correlation_id\": \"ee353f9b-288d-483e-8b66-d5561a01a027\", \"attempt_no\": 1, \"status\": \"failed\", \"error_code\": \"plugin_failure\"}, {\"job_id\": \"42f28cd9-a1e8-4e4b-922a-a7f51a84ae83\", \"correlation_id\": \"f1d0f7f7-10f0-4c00-a33d-95a3f2a15354\", \"attempt_no\": 3, \"status\": \"failed\", \"error_code\": \"dependency_unavailable\"}, {\"job_id\": \"f26d5f6a-00c5-46fe-8c8f-ef6f3753ba08\", \"correlation_id\": \"464d000a-dded-4208-8410-ba7715ad4b4f\", \"attempt_no\": 1, \"status\": \"failed\", \"error_code\": \"invalid_code\"}], \"attempts\": [{\"job_id\": \"019f132c-53bf-4cea-a8a5-4eb2b355553a\", \"attempt_no\": 1, \"status\": \"succeeded\", \"phase\": \"finished\", \"started_at\": \"2026-12-06T16:27:04.490147+00:00\", \"finished_at\": \"2026-12-06T16:27:04.550525+00:00\", \"duration_ms\": 57.49724991619587, \"error_code\": null, \"error_kind\": null}, {\"job_id\": \"42f28cd9-a1e8-4e4b-922a-a7f51a84ae83\", \"attempt_no\": 1, \"status\": \"failed\", \"phase\": \"finished\", \"started_at\": \"2026-12-06T16:27:04.811247+00:00\", \"finished_at\": \"2026-12-06T16:27:04.863963+00:00\", \"duration_ms\": 52.3147500352934, \"error_code\": \"dependency_unavailable\", \"error_kind\": \"transient\"}, {\"job_id\": \"42f28cd9-a1e8-4e4b-922a-a7f51a84ae83\", \"attempt_no\": 2, \"status\": \"failed\", \"phase\": \"finished\", \"started_at\": \"2026-12-06T16:27:04.886035+00:00\", \"finished_at\": \"2026-12-06T16:27:04.941980+00:00\", \"duration_ms\": 55.632208939641714, \"error_code\": \"dependency_unavailable\", \"error_kind\": \"transient\"}, {\"job_id\": \"42f28cd9-a1e8-4e4b-922a-a7f51a84ae83\", \"attempt_no\": 3, \"status\": \"failed\", \"phase\": \"finished\", \"started_at\": \"2026-12-06T16:27:04.988712+00:00\", \"finished_at\": \"2026-12-06T16:27:05.045919+00:00\", \"duration_ms\": 56.70666694641113, \"error_code\": \"dependency_unavailable\", \"error_kind\": \"transient\"}, {\"job_id\": \"54c8113e-0b11-4715-b7be-f4f3a7aabc63\", \"attempt_no\": 1, \"status\": \"interrupted\", \"phase\": \"finished\", \"started_at\": \"2026-12-06T16:27:05.361795+00:00\", \"finished_at\": \"2026-12-06T16:27:05.501389+00:00\", \"duration_ms\": null, \"error_code\": \"interrupted\", \"error_kind\": \"transient\"}, {\"job_id\": \"54c8113e-0b11-4715-b7be-f4f3a7aabc63\", \"attempt_no\": 2, \"status\": \"succeeded\", \"phase\": \"finished\", \"started_at\": \"2026-12-06T16:27:05.502467+00:00\", \"finished_at\": \"2026-12-06T16:27:05.558792+00:00\", \"duration_ms\": 55.26425002608448, \"error_code\": null, \"error_kind\": null}, {\"job_id\": \"7a3b6bdf-b4e7-41e3-9394-fb4c4fbc7461\", \"attempt_no\": 1, \"status\": \"failed\", \"phase\": \"finished\", \"started_at\": \"2026-12-06T16:27:04.491221+00:00\", \"finished_at\": \"2026-12-06T16:27:04.551698+00:00\", \"duration_ms\": 59.68499998562038, \"error_code\": \"plugin_failure\", \"error_kind\": \"permanent\"}, {\"job_id\": \"81e5a2b6-f3b4-49a6-b753-b9ac2bb0ac74\", \"attempt_no\": 1, \"status\": \"failed\", \"phase\": \"finished\", \"started_at\": \"2026-12-06T16:27:04.491495+00:00\", \"finished_at\": \"2026-12-06T16:27:04.551912+00:00\", \"duration_ms\": 59.93558303453028, \"error_code\": \"dependency_unavailable\", \"error_kind\": \"transient\"}, {\"job_id\": \"81e5a2b6-f3b4-49a6-b753-b9ac2bb0ac74\", \"attempt_no\": 2, \"status\": \"failed\", \"phase\": \"finished\", \"started_at\": \"2026-12-06T16:27:04.574605+00:00\", \"finished_at\": \"2026-12-06T16:27:04.627332+00:00\", \"duration_ms\": 52.3769169813022, \"error_code\": \"dependency_unavailable\", \"error_kind\": \"transient\"}, {\"job_id\": \"81e5a2b6-f3b4-49a6-b753-b9ac2bb0ac74\", \"attempt_no\": 3, \"status\": \"succeeded\", \"phase\": \"finished\", \"started_at\": \"2026-12-06T16:27:04.666746+00:00\", \"finished_at\": \"2026-12-06T16:27:04.722758+00:00\", \"duration_ms\": 55.05345796700567, \"error_code\": null, \"error_kind\": null}, {\"job_id\": \"abfe7c5e-b044-41cb-9d08-19159d4beec5\", \"attempt_no\": 3, \"status\": \"succeeded\", \"phase\": \"finished\", \"started_at\": \"2026-12-06T16:27:05.645935+00:00\", \"finished_at\": \"2026-12-06T16:27:05.699973+00:00\", \"duration_ms\": 53.08508290909231, \"error_code\": null, \"error_kind\": null}, {\"job_id\": \"f26d5f6a-00c5-46fe-8c8f-ef6f3753ba08\", \"attempt_no\": 1, \"status\": \"failed\", \"phase\": \"finished\", \"started_at\": \"2026-12-06T16:27:05.213354+00:00\", \"finished_at\": \"2026-12-06T16:27:05.274978+00:00\", \"duration_ms\": 61.036417027935386, \"error_code\": \"invalid_code\", \"error_kind\": \"permanent\"}]}\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "python",
+        "-m",
+        "school_lab",
+        "logs",
+        "--db",
+        "/var/folders/ll/83__9c5s4pggdrwrr6r0ynzc0000gn/T/school-lab4-demo-0r82q_lv/school.sqlite",
+        "--output",
+        "/Users/a.lisnyak/PycharmProjects/school-project/results/lab4/events.jsonl"
+      ],
+      "exit_code": 0,
+      "stdout": "{\"events\": 44, \"output\": \"/Users/a.lisnyak/PycharmProjects/school-project/results/lab4/events.jsonl\"}\n",
+      "stderr": ""
+    }
+  ]
+}

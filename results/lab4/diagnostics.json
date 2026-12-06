@@ -1,0 +1,169 @@
+{
+  "jobs_total": 7,
+  "jobs_by_status": {
+    "succeeded": 4,
+    "failed": 3
+  },
+  "attempts_total": 12,
+  "retries": 5,
+  "processing_time_ms": 618.588,
+  "unfinished_jobs": [],
+  "unacknowledged_results": [],
+  "errors": [
+    {
+      "job_id": "7a3b6bdf-b4e7-41e3-9394-fb4c4fbc7461",
+      "correlation_id": "ee353f9b-288d-483e-8b66-d5561a01a027",
+      "attempt_no": 1,
+      "status": "failed",
+      "error_code": "plugin_failure"
+    },
+    {
+      "job_id": "42f28cd9-a1e8-4e4b-922a-a7f51a84ae83",
+      "correlation_id": "f1d0f7f7-10f0-4c00-a33d-95a3f2a15354",
+      "attempt_no": 3,
+      "status": "failed",
+      "error_code": "dependency_unavailable"
+    },
+    {
+      "job_id": "f26d5f6a-00c5-46fe-8c8f-ef6f3753ba08",
+      "correlation_id": "464d000a-dded-4208-8410-ba7715ad4b4f",
+      "attempt_no": 1,
+      "status": "failed",
+      "error_code": "invalid_code"
+    }
+  ],
+  "attempts": [
+    {
+      "job_id": "019f132c-53bf-4cea-a8a5-4eb2b355553a",
+      "attempt_no": 1,
+      "status": "succeeded",
+      "phase": "finished",
+      "started_at": "2026-12-06T16:27:04.490147+00:00",
+      "finished_at": "2026-12-06T16:27:04.550525+00:00",
+      "duration_ms": 57.49724991619587,
+      "error_code": null,
+      "error_kind": null
+    },
+    {
+      "job_id": "42f28cd9-a1e8-4e4b-922a-a7f51a84ae83",
+      "attempt_no": 1,
+      "status": "failed",
+      "phase": "finished",
+      "started_at": "2026-12-06T16:27:04.811247+00:00",
+      "finished_at": "2026-12-06T16:27:04.863963+00:00",
+      "duration_ms": 52.3147500352934,
+      "error_code": "dependency_unavailable",
+      "error_kind": "transient"
+    },
+    {
+      "job_id": "42f28cd9-a1e8-4e4b-922a-a7f51a84ae83",
+      "attempt_no": 2,
+      "status": "failed",
+      "phase": "finished",
+      "started_at": "2026-12-06T16:27:04.886035+00:00",
+      "finished_at": "2026-12-06T16:27:04.941980+00:00",
+      "duration_ms": 55.632208939641714,
+      "error_code": "dependency_unavailable",
+      "error_kind": "transient"
+    },
+    {
+      "job_id": "42f28cd9-a1e8-4e4b-922a-a7f51a84ae83",
+      "attempt_no": 3,
+      "status": "failed",
+      "phase": "finished",
+      "started_at": "2026-12-06T16:27:04.988712+00:00",
+      "finished_at": "2026-12-06T16:27:05.045919+00:00",
+      "duration_ms": 56.70666694641113,
+      "error_code": "dependency_unavailable",
+      "error_kind": "transient"
+    },
+    {
+      "job_id": "54c8113e-0b11-4715-b7be-f4f3a7aabc63",
+      "attempt_no": 1,
+      "status": "interrupted",
+      "phase": "finished",
+      "started_at": "2026-12-06T16:27:05.361795+00:00",
+      "finished_at": "2026-12-06T16:27:05.501389+00:00",
+      "duration_ms": null,
+      "error_code": "interrupted",
+      "error_kind": "transient"
+    },
+    {
+      "job_id": "54c8113e-0b11-4715-b7be-f4f3a7aabc63",
+      "attempt_no": 2,
+      "status": "succeeded",
+      "phase": "finished",
+      "started_at": "2026-12-06T16:27:05.502467+00:00",
+      "finished_at": "2026-12-06T16:27:05.558792+00:00",
+      "duration_ms": 55.26425002608448,
+      "error_code": null,
+      "error_kind": null
+    },
+    {
+      "job_id": "7a3b6bdf-b4e7-41e3-9394-fb4c4fbc7461",
+      "attempt_no": 1,
+      "status": "failed",
+      "phase": "finished",
+      "started_at": "2026-12-06T16:27:04.491221+00:00",
+      "finished_at": "2026-12-06T16:27:04.551698+00:00",
+      "duration_ms": 59.68499998562038,
+      "error_code": "plugin_failure",
+      "error_kind": "permanent"
+    },
+    {
+      "job_id": "81e5a2b6-f3b4-49a6-b753-b9ac2bb0ac74",
+      "attempt_no": 1,
+      "status": "failed",
+      "phase": "finished",
+      "started_at": "2026-12-06T16:27:04.491495+00:00",
+      "finished_at": "2026-12-06T16:27:04.551912+00:00",
+      "duration_ms": 59.93558303453028,
+      "error_code": "dependency_unavailable",
+      "error_kind": "transient"
+    },
+    {
+      "job_id": "81e5a2b6-f3b4-49a6-b753-b9ac2bb0ac74",
+      "attempt_no": 2,
+      "status": "failed",
+      "phase": "finished",
+      "started_at": "2026-12-06T16:27:04.574605+00:00",
+      "finished_at": "2026-12-06T16:27:04.627332+00:00",
+      "duration_ms": 52.3769169813022,
+      "error_code": "dependency_unavailable",
+      "error_kind": "transient"
+    },
+    {
+      "job_id": "81e5a2b6-f3b4-49a6-b753-b9ac2bb0ac74",
+      "attempt_no": 3,
+      "status": "succeeded",
+      "phase": "finished",
+      "started_at": "2026-12-06T16:27:04.666746+00:00",
+      "finished_at": "2026-12-06T16:27:04.722758+00:00",
+      "duration_ms": 55.05345796700567,
+      "error_code": null,
+      "error_kind": null
+    },
+    {
+      "job_id": "abfe7c5e-b044-41cb-9d08-19159d4beec5",
+      "attempt_no": 3,
+      "status": "succeeded",
+      "phase": "finished",
+      "started_at": "2026-12-06T16:27:05.645935+00:00",
+      "finished_at": "2026-12-06T16:27:05.699973+00:00",
+      "duration_ms": 53.08508290909231,
+      "error_code": null,
+      "error_kind": null
+    },
+    {
+      "job_id": "f26d5f6a-00c5-46fe-8c8f-ef6f3753ba08",
+      "attempt_no": 1,
+      "status": "failed",
+      "phase": "finished",
+      "started_at": "2026-12-06T16:27:05.213354+00:00",
+      "finished_at": "2026-12-06T16:27:05.274978+00:00",
+      "duration_ms": 61.036417027935386,
+      "error_code": "invalid_code",
+      "error_kind": "permanent"
+    }
+  ]
+}

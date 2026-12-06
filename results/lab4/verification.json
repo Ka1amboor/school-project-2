@@ -1,0 +1,17 @@
+[
+  {
+    "command": "python -m pytest -q",
+    "stdout": "........................................................................ [ 38%]\n........................................................................ [ 76%]\n............................................                             [100%]\n188 passed in 6.30s\n",
+    "stderr": ""
+  },
+  {
+    "command": "python -m ruff check .",
+    "stdout": "All checks passed!\n",
+    "stderr": ""
+  },
+  {
+    "command": "python -m mypy src",
+    "stdout": "Success: no issues found in 27 source files\n",
+    "stderr": ""
+  }
+]

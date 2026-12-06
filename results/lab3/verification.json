@@ -1,54 +1,17 @@
 [
   {
-    "command": [
-      "python",
-      "-m",
-      "pytest",
-      "-q"
-    ],
-    "stdout": "........................................................................ [ 47%]\n........................................................................ [ 94%]\n.........                                                                [100%]\n153 passed in 2.83s\n",
-    "stderr": "",
-    "exit_code": 0
+    "command": "python -m pytest -q",
+    "stdout": "........................................................................ [ 47%]\n........................................................................ [ 94%]\n.........                                                                [100%]\n153 passed in 2.90s\n",
+    "stderr": ""
   },
   {
-    "command": [
-      "python",
-      "-m",
-      "ruff",
-      "check",
-      "."
-    ],
+    "command": "python -m ruff check .",
     "stdout": "All checks passed!\n",
-    "stderr": "",
-    "exit_code": 0
+    "stderr": ""
   },
   {
-    "command": [
-      "python",
-      "-m",
-      "mypy",
-      "src"
-    ],
+    "command": "python -m mypy src",
     "stdout": "Success: no issues found in 22 source files\n",
-    "stderr": "",
-    "exit_code": 0
-  },
-  {
-    "command": [
-      "python",
-      "scripts/demo_lab3.py"
-    ],
-    "stdout": "PASS: 20 jobs/limit 3, cancellation, timeout, errors, idempotency, rollback, restart\nSaved: /Users/a.lisnyak/PycharmProjects/school-project/results/lab3/demo.json; /Users/a.lisnyak/PycharmProjects/school-project/results/lab3/demo.sqlite\n",
-    "stderr": "",
-    "exit_code": 0
-  },
-  {
-    "command": [
-      "python",
-      "scripts/check_installation_lab3.py"
-    ],
-    "stdout": "PASS: exact wheel sources, isolated offline 0.3.0 install, sync worker, persisted report in new CLI\n",
-    "stderr": "",
-    "exit_code": 0
+    "stderr": ""
   }
 ]

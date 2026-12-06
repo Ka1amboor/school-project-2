@@ -25,21 +25,34 @@ def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--skip-benchmark", action="store_true", help="Быстрая проверка без нагрузочных замеров")
     parser.add_argument("--lab2", action="store_true", help="Воспроизвести предыдущий эксперимент ЛР2")
+    parser.add_argument("--lab3", action="store_true", help="Воспроизвести сценарии ЛР3")
     args = parser.parse_args()
     if args.lab2:
         run("scripts/generate_corpus.py")
     run("-m", "pytest", "-q")
     run("-m", "ruff", "check", ".")
     run("-m", "mypy", "src")
+    if not args.lab2 and not args.lab3:
+        run("scripts/demo_lab4.py")
+        if not args.skip_benchmark:
+            run("scripts/benchmark_lab4.py")
+        run("scripts/check_installation_lab4.py")
+        run("-m", "school_lab", "evaluate", "data/lab2/submissions.jsonl",
+            "--assignments", "data/lab2/assignments.json", "--config", "data/lab2/config.json",
+            "--provenance", "data/lab2/provenance.jsonl", "--pairs", "data/lab2/pairs.jsonl",
+            "--output", "results/lab4/lab2_regression")
+        output = ROOT / "results/lab4/verification.json"
+        output.parent.mkdir(parents=True, exist_ok=True)
+        output.write_text(json.dumps(CHECKS, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        run("scripts/write_report_lab4.py")
+        return
     if not args.lab2:
         run("scripts/demo_lab3.py")
         if not args.skip_benchmark:
             run("scripts/benchmark_lab3.py")
-        run("scripts/check_installation_lab3.py")
         output = ROOT / "results/lab3/verification.json"
         output.parent.mkdir(parents=True, exist_ok=True)
         output.write_text(json.dumps(CHECKS, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-        run("scripts/write_report_lab3.py")
         return
     run("-m", "school_lab", "evaluate", "data/lab2/submissions.jsonl",
         "--assignments", "data/lab2/assignments.json", "--config", "data/lab2/config.json",

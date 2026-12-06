@@ -1,0 +1,7 @@
+{
+  "max_attempts": 3,
+  "base_delay": 0.02,
+  "max_delay": 0.2,
+  "jitter": 0.2,
+  "seed": 20261206
+}

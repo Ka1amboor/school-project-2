@@ -1,0 +1,9 @@
+{
+  "api_version": 1,
+  "plugins": [
+    {"analyzer_id": "word-count", "factory": "school_lab.example_plugins:WordCountAnalyzer", "version": "1.0"},
+    {"analyzer_id": "broken-plugin", "factory": "school_lab.example_plugins:BrokenAnalyzer", "version": "1.0"},
+    {"analyzer_id": "flaky-plugin", "factory": "school_lab.example_plugins:FlakyAnalyzer", "version": "1.0"},
+    {"analyzer_id": "offline-plugin", "factory": "school_lab.example_plugins:OfflineAnalyzer", "version": "1.0"}
+  ]
+}

@@ -1,0 +1,6 @@
+{
+  "api_version": 1,
+  "plugins": [
+    {"analyzer_id": "line-count", "factory": "custom_plugin:LineCountAnalyzer", "version": "1.0"}
+  ]
+}

@@ -36,15 +36,3 @@ python -m school_lab restore --backup backup.sqlite --db restored.sqlite
 ```
 
 `JOB_ID` заменяется идентификатором из вывода. Повторный запуск с тем же ключом возвращает прежний job. Для новой попытки завершённого задания укажите новый `--key-prefix`.
-
-## Проверки
-
-```bash
-python -m pip install -e . -r requirements-dev.txt
-python scripts/reproduce.py --skip-benchmark
-python scripts/benchmark_lab4.py
-```
-
-Полное воспроизведение: `python scripts/reproduce.py`. Предыдущие лабораторные доступны через `--lab2` и `--lab3`.
-
-Plugin API: `docs/lab4/PLUGIN_API.md`. Схема и переходы: `docs/lab4/SCHEMA.md`. Ограничения: `docs/lab4/LIMITATIONS.md`. Проверка другим человеком: `docs/lab4/PEER_CHECK.md`. Подробный отчёт: `REPORT.md`.
